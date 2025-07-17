@@ -243,13 +243,13 @@ After successful deployment, you can find your application URL:
 
 For detailed instructions on verifying your deployment and troubleshooting common issues, see [Deployment Verification Guide](./docs/DEPLOYMENT_VERIFICATION_GUIDE.md).
 
-You can also use our verification script to check for existing resources and import them into Terraform:
+You can also use our verification scripts to check for existing resources and import them into Terraform:
 ```bash
-# Make the script executable if needed
-chmod +x scripts/verify-and-import-resources.sh
+# Check if resources exist and import them if found
+./scripts/check-and-import-resources.sh
 
-# Run the verification script
-./scripts/verify-and-import-resources.sh
+# If you encounter persistent ResourceNotFound errors
+# See docs/MANUAL_DEPLOYMENT_GUIDE.md for step-by-step instructions
 ```
 
 ### Manual Deployment

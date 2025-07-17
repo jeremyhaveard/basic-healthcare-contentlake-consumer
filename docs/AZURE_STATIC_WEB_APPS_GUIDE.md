@@ -206,7 +206,15 @@ If you see an error like:
 Error: creating Static Site: ResourceNotFound: The Resource 'Microsoft.Web/staticSites/healthcare-document-center' under resource group 'healthcare-document-center-rg' was not found.
 ```
 
-This is a known issue with the Azure provider's polling mechanism when creating Static Web Apps. Try the following solutions:
+This is a persistent issue with Azure Static Web Apps when created through Terraform. **The most reliable solution** is to follow our [Manual Deployment Guide](./MANUAL_DEPLOYMENT_GUIDE.md) which walks you through:
+
+1. Creating the resources manually in the Azure Portal
+2. Getting the deployment token
+3. Importing the resources into your Terraform state
+
+This approach ensures you bypass the API timing issues while still managing your infrastructure with Terraform.
+
+If you prefer to try other approaches first, you can:
 
 1. **Increase timeout for the Static Web App resource** in your Terraform configuration:
    ```hcl
@@ -228,13 +236,7 @@ This is a known issue with the Azure provider's polling mechanism when creating 
    }
    ```
 
-2. **Create the Static Web App in the Azure Portal first**, then import it into Terraform:
-   ```bash
-   # Create the app in portal first, then import
-   terraform import azurerm_static_web_app.healthcare_doc_center /subscriptions/YOUR-SUBSCRIPTION-ID/resourceGroups/healthcare-document-center-rg/providers/Microsoft.Web/staticSites/healthcare-document-center
-   ```
-
-3. **Check if the resource was actually created** despite the error:
+2. **Check if the resource was actually created** despite the error:
    ```bash
    az staticwebapp list --resource-group healthcare-document-center-rg
    ```
