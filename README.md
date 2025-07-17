@@ -208,6 +208,23 @@ To enable automated deployment to Azure Static Web Apps, add this secret to your
 
 For detailed setup instructions, see [docs/AZURE_STATIC_WEB_APPS_GUIDE.md](docs/AZURE_STATIC_WEB_APPS_GUIDE.md)
 
+#### Finding Your Deployment URL
+
+After successful deployment, you can find your application URL:
+
+1. **In the GitHub Actions workflow output**:
+   - Go to your GitHub repository
+   - Click on the "Actions" tab
+   - Select the most recent successful workflow run
+   - Look for the deployment URL in the "Deploy to Azure Static Web Apps" step
+
+2. **In the Azure Portal**:
+   - Log in to the [Azure Portal](https://portal.azure.com)
+   - Navigate to the `healthcare-document-center-rg` resource group
+   - Click on your Static Web App resource
+   - On the overview page, find the URL labeled as "URL" or "Default domain"
+   - The URL typically follows the pattern: `https://{name}.azurestaticapps.net`
+
 ### Alternative Deployment Option (Vercel)
 
 An alternative workflow for deploying to Vercel is also available if needed:

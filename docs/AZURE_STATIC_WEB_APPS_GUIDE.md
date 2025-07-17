@@ -8,33 +8,43 @@ This guide provides step-by-step instructions for setting up Azure Static Web Ap
 2. GitHub repository with your code (you're already here!)
 3. Owner or contributor access to an Azure subscription
 
-## Step 1: Create an Azure Static Web App
+## Step 1: Create a Dedicated Resource Group
 
 1. Go to the [Azure Portal](https://portal.azure.com)
-2. Click "Create a resource"
-3. Search for "Static Web App" and select it
-4. Click "Create"
-5. Fill in the following information:
+2. Click on "Resource groups" in the left navigation
+3. Click the "+ Create" button
+4. Fill in the following information:
    - **Subscription**: Select your Azure subscription
-   - **Resource Group**: Create a new one or select an existing one
+   - **Resource group**: Enter `healthcare-document-center-rg` (or your preferred name)
+   - **Region**: Choose a region close to your users
+5. Click "Review + create" and then "Create"
+
+## Step 2: Create an Azure Static Web App in the New Resource Group
+
+1. In the Azure Portal, click "Create a resource"
+2. Search for "Static Web App" and select it
+3. Click "Create"
+4. Fill in the following information:
+   - **Subscription**: Select your Azure subscription
+   - **Resource Group**: Select the `healthcare-document-center-rg` you just created
    - **Name**: `healthcare-document-center` (or your preferred name)
-   - **Region**: Choose the closest region to your users
+   - **Region**: Choose the closest region to your users (same as resource group)
    - **SKU**: Standard (for production) or Free (for testing)
    - **GitHub Source**:
      - **Organization**: Your GitHub username or organization
      - **Repository**: Select `basic-healthcare-contentlake-consumer`
      - **Branch**: `main`
 
-6. Click "Review + create" and then "Create" after validation passes
+5. Click "Review + create" and then "Create" after validation passes
 
-## Step 2: Get the Deployment Token
+## Step 3: Get the Deployment Token
 
 1. After the resource is created, go to your Static Web App in the Azure Portal
 2. Click on "Overview" 
 3. In the top bar, click on "Manage deployment token"
 4. Copy the deployment token (this is your `AZURE_STATIC_WEB_APPS_API_TOKEN`)
 
-## Step 3: Add the Token to GitHub Secrets
+## Step 4: Add the Token to GitHub Secrets
 
 1. Go to your GitHub repository
 2. Click on "Settings" tab
@@ -44,7 +54,7 @@ This guide provides step-by-step instructions for setting up Azure Static Web Ap
 6. For the value, paste the deployment token you copied
 7. Click "Add secret"
 
-## Step 4: Trigger the Deployment
+## Step 5: Trigger the Deployment
 
 The GitHub Actions workflow is already set up. To trigger a deployment:
 
@@ -87,8 +97,37 @@ Follow these steps:
 4. Check if the Azure Static Web App resource is properly created in Azure Portal
 5. If you created the Azure Static Web App through the portal with GitHub integration, you may need to disable that integration to avoid conflicts
 
+## Resource Group Management
+
+### Benefits of Using a Dedicated Resource Group
+
+Using a dedicated resource group for your Healthcare Document Center application provides several advantages:
+
+1. **Organized Resource Management**: Group all related resources in one logical container
+2. **Simplified Access Control**: Apply permissions at the resource group level
+3. **Easier Cost Tracking**: Monitor and manage expenses for the application as a whole
+4. **Streamlined Lifecycle Management**: Deploy, update, and delete related resources together
+
+### Moving an Existing Static Web App to a New Resource Group
+
+If you already deployed the application to a different resource group and want to move it:
+
+1. Go to the Azure Portal and locate your Static Web App
+2. In the top menu, click on "Move" and then "Move to another resource group"
+3. Select your `healthcare-document-center-rg` resource group
+4. Click "OK" to confirm the move
+5. The move operation may take a few minutes to complete
+
+### Resource Group Best Practices
+
+- Use consistent naming conventions for your resource groups
+- Apply appropriate tags for organization and billing
+- Consider using Azure Policy to enforce standards
+- Regularly review resource group permissions
+
 ## Additional Resources
 
 - [Azure Static Web Apps Documentation](https://docs.microsoft.com/en-us/azure/static-web-apps/)
+- [Azure Resource Groups Documentation](https://docs.microsoft.com/en-us/azure/azure-resource-manager/management/manage-resource-groups-portal)
 - [Next.js Static Export Documentation](https://nextjs.org/docs/advanced-features/static-html-export)
 - [GitHub Actions Documentation](https://docs.github.com/en/actions)
