@@ -13,7 +13,7 @@ resource "azurerm_static_web_app" "healthcare_doc_center" {
   name                = "healthcare-document-center"
   resource_group_name = azurerm_resource_group.healthcare_doc_center.name
   location            = azurerm_resource_group.healthcare_doc_center.location
-  sku_name            = "Standard"
+  sku_tier            = "Standard"
   tags                = var.tags
 }
 

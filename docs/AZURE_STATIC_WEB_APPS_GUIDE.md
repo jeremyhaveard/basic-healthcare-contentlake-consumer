@@ -26,7 +26,7 @@ terraform/azure/
 ├── variables.tf     # Variable declarations 
 ```
 
-These files define the Azure infrastructure needed for the application using the `azurerm_static_web_app` resource, which is the current recommended Azure resource type for static web applications. for the application:
+These files define the Azure infrastructure needed for the application using the `azurerm_static_web_app` resource, which is the current recommended Azure resource type for static web applications. The configuration creates:
 
 - A dedicated resource group
 - The Azure Static Web App resource
@@ -124,6 +124,22 @@ Follow these steps:
 4. Check if the Azure Static Web App resource is properly created in Azure Portal
 5. If you created the Azure Static Web App through the portal with GitHub integration, you may need to disable that integration to avoid conflicts
 
+### Azure Static Web App Configuration Issues
+
+If you see an error about unsupported arguments like:
+```
+Error: Unsupported argument
+│ 
+│   on main.tf line 16, in resource "azurerm_static_web_app" "healthcare_doc_center":
+│   16:   sku_name            = "Standard"
+│ 
+│ An argument named "sku_name" is not expected here.
+```
+
+This means you're using a property that doesn't match the resource type. For `azurerm_static_web_app`:
+- Use `sku_tier` (not `sku_name`) for the pricing tier
+- Valid values include "Free" or "Standard"
+
 ### Subscription ID Issues
 
 If you see an error like:
@@ -183,7 +199,7 @@ To modify your Azure resources:
 
 - [Azure Static Web Apps Documentation](https://docs.microsoft.com/en-us/azure/static-web-apps/)
 - [Terraform Azure Provider Documentation](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs)
-- [Terraform Static Site Resource](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/static_site)
+- [Terraform Static Web App Resource](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/static_web_app)
 - [Next.js Static Export Documentation](https://nextjs.org/docs/advanced-features/static-html-export)
 - [GitHub Actions Documentation](https://docs.github.com/en/actions)
 - [Terraform Best Practices](https://www.terraform-best-practices.com/)

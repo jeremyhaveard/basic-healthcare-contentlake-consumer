@@ -11,6 +11,8 @@ This directory contains Terraform configurations for provisioning the Azure infr
 
 - **Resource Group**: `healthcare-document-center-rg` - A dedicated resource group for all application resources
 - **Static Web App**: `healthcare-document-center` - An Azure Static Web App for hosting the application
+  - Uses Standard tier for production workloads
+  - Configured with proper API key outputs for deployment
 
 ## Automated Deployment
 
