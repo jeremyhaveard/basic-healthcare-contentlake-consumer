@@ -36,10 +36,16 @@ jobs:
           cd terraform/azure
           terraform init
       
+      - name: Get Azure Subscription ID
+        id: get_subscription
+        run: |
+          SUBSCRIPTION_ID=$(az account show --query id -o tsv)
+          echo "subscription_id=$SUBSCRIPTION_ID" >> $GITHUB_OUTPUT
+      
       - name: Terraform Plan
         run: |
           cd terraform/azure
-          terraform plan -out=tfplan
+          terraform plan -var="subscription_id=${{ steps.get_subscription.outputs.subscription_id }}" -out=tfplan
       
       - name: Terraform Apply
         if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'

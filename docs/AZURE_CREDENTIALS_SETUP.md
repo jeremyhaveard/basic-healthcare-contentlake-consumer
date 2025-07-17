@@ -60,6 +60,8 @@ The GitHub Actions workflow uses a service principal to authenticate with Azure.
    }
    ```
 
+   > **Important**: Note the `subscriptionId` field in the JSON output. This will be used by the GitHub Actions workflow to properly authenticate with Azure and ensure Terraform can identify which subscription to use.
+
 ## Adding Azure Credentials to GitHub
 
 1. **Navigate to your GitHub repository**

@@ -26,7 +26,7 @@ terraform/azure/
 ├── variables.tf     # Variable declarations 
 ```
 
-These files define the Azure infrastructure needed for the application:
+These files define the Azure infrastructure needed for the application using the `azurerm_static_web_app` resource, which is the current recommended Azure resource type for static web applications. for the application:
 
 - A dedicated resource group
 - The Azure Static Web App resource
@@ -123,6 +123,33 @@ Follow these steps:
 3. Verify that your Next.js application builds successfully locally with `npm run build`
 4. Check if the Azure Static Web App resource is properly created in Azure Portal
 5. If you created the Azure Static Web App through the portal with GitHub integration, you may need to disable that integration to avoid conflicts
+
+### Subscription ID Issues
+
+If you see an error like:
+```
+Error: building account: unable to configure ResourceManagerAccount: subscription ID could not be determined and was not specified
+```
+
+This means Terraform couldn't find your Azure subscription ID. Fix it by:
+
+1. **Option 1: Login to Azure CLI before running Terraform:**
+   ```bash
+   az login
+   az account list --output table
+   az account set --subscription "Your-Subscription-ID"
+   ```
+
+2. **Option 2: Add subscription_id to your Terraform command:**
+   ```bash
+   terraform apply -var="subscription_id=YOUR-SUBSCRIPTION-ID"
+   ```
+
+3. **Option 3: Set environment variables:**
+   ```bash
+   export ARM_SUBSCRIPTION_ID=YOUR-SUBSCRIPTION-ID
+   terraform apply
+   ```
 
 ## Infrastructure as Code with Terraform
 

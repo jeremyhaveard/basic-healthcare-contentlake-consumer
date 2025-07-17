@@ -1,3 +1,9 @@
+variable "subscription_id" {
+  description = "The Azure subscription ID where resources will be created"
+  type        = string
+  default     = null # Will be populated from environment variables or Azure CLI authentication
+}
+
 variable "location" {
   description = "The Azure region where resources will be created"
   type        = string
