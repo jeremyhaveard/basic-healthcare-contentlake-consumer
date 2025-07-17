@@ -1,45 +1,125 @@
 # Azure Static Web Apps Deployment Guide
 
-This guide provides step-by-step instructions for setting up Azure Static Web Apps deployment for the Healthcare Document Center application.
+This guide provides step-by-step instructions for setting up Azure Static Web Apps deployment for the Healthcare Document Center application using Terraform.
+
+> **IMPORTANT**: This guide explains how to use Terraform to provision and manage your Azure resources in an automated, consistent manner. The Terraform configuration will create and maintain the resources needed for the Healthcare Document Center application.
 
 ## Prerequisites
 
 1. An Azure account (create one at [azure.com](https://azure.com) if you don't have one)
 2. GitHub repository with your code (you're already here!)
 3. Owner or contributor access to an Azure subscription
+4. [Terraform](https://www.terraform.io/downloads.html) installed (version 1.0.0 or later)
+5. [Azure CLI](https://docs.microsoft.com/en-us/cli/azure/install-azure-cli) installed
 
-## Step 1: Create a Dedicated Resource Group
+## Step 1: Set Up Terraform Configuration
 
-1. Go to the [Azure Portal](https://portal.azure.com)
-2. Click on "Resource groups" in the left navigation
-3. Click the "+ Create" button
-4. Fill in the following information:
-   - **Subscription**: Select your Azure subscription
-   - **Resource group**: Enter `healthcare-document-center-rg` (or your preferred name)
-   - **Region**: Choose a region close to your users
-5. Click "Review + create" and then "Create"
+Create a new directory in your project for Terraform configurations:
 
-## Step 2: Create an Azure Static Web App in the New Resource Group
+```bash
+mkdir -p terraform/azure
+```
 
-1. In the Azure Portal, click "Create a resource"
-2. Search for "Static Web App" and select it
-3. Click "Create"
-4. Fill in the following information:
-   - **Subscription**: Select your Azure subscription
-   - **Resource Group**: Select the `healthcare-document-center-rg` you just created
-   - **Name**: `healthcare-document-center` (or your preferred name)
-   - **Region**: Choose the closest region to your users (same as resource group)
-   - **SKU**: Standard (for production) or Free (for testing)
-   - **GitHub Source**:
-     - **Organization**: Your GitHub username or organization
-     - **Repository**: Select `basic-healthcare-contentlake-consumer`
-     - **Branch**: `main`
+### Create Terraform Files
 
-5. Click "Review + create" and then "Create" after validation passes
+Create the following Terraform configuration files:
+
+#### `terraform/azure/main.tf`
+
+```terraform
+provider "azurerm" {
+  features {}
+}
+
+resource "azurerm_resource_group" "healthcare_doc_center" {
+  name     = "healthcare-document-center-rg"
+  location = var.location
+  tags     = var.tags
+}
+
+resource "azurerm_static_site" "healthcare_doc_center" {
+  name                = "healthcare-document-center"
+  resource_group_name = azurerm_resource_group.healthcare_doc_center.name
+  location            = azurerm_resource_group.healthcare_doc_center.location
+  sku_tier            = "Standard"
+  sku_size            = "Standard"
+  tags                = var.tags
+}
+
+# Output the Static Web App deployment token
+output "static_web_app_deployment_token" {
+  value     = azurerm_static_site.healthcare_doc_center.api_key
+  sensitive = true
+}
+
+# Output the Static Web App URL
+output "static_web_app_url" {
+  value = azurerm_static_site.healthcare_doc_center.default_host_name
+}
+```
+
+#### `terraform/azure/variables.tf`
+
+```terraform
+variable "location" {
+  description = "The Azure region where resources will be created"
+  type        = string
+  default     = "eastus"
+}
+
+variable "tags" {
+  description = "Tags to apply to all resources"
+  type        = map(string)
+  default = {
+    environment = "production"
+    application = "healthcare-document-center"
+    managed_by  = "terraform"
+  }
+}
+```
+
+## Step 2: Initialize and Apply Terraform Configuration
+
+Navigate to the terraform directory and initialize Terraform:
+
+```bash
+cd terraform/azure
+terraform init
+```
+
+Preview the changes that will be made:
+
+```bash
+terraform plan
+```
+
+Apply the configuration to create the resources:
+
+```bash
+terraform apply
+```
+
+When prompted, type `yes` to confirm the creation of the resources.
+
+After the resources are created, Terraform will output the Static Web App URL and deployment token. Save the deployment token securely as you'll need it for GitHub Actions.
 
 ## Step 3: Get the Deployment Token
 
-1. After the resource is created, go to your Static Web App in the Azure Portal
+### Option A: From Terraform Output
+
+After applying the Terraform configuration, the deployment token is available as an output:
+
+```bash
+terraform output static_web_app_deployment_token
+```
+
+This token is your `AZURE_STATIC_WEB_APPS_API_TOKEN`.
+
+### Option B: From Azure Portal (if needed)
+
+If you need to retrieve the token later:
+
+1. Go to your Static Web App in the Azure Portal
 2. Click on "Overview" 
 3. In the top bar, click on "Manage deployment token"
 4. Copy the deployment token (this is your `AZURE_STATIC_WEB_APPS_API_TOKEN`)
@@ -97,37 +177,39 @@ Follow these steps:
 4. Check if the Azure Static Web App resource is properly created in Azure Portal
 5. If you created the Azure Static Web App through the portal with GitHub integration, you may need to disable that integration to avoid conflicts
 
-## Resource Group Management
+## Infrastructure as Code with Terraform
 
-### Benefits of Using a Dedicated Resource Group
+### Benefits of Terraform for Azure Resources
 
-Using a dedicated resource group for your Healthcare Document Center application provides several advantages:
+Using Terraform to manage your Azure infrastructure provides several advantages:
 
-1. **Organized Resource Management**: Group all related resources in one logical container
-2. **Simplified Access Control**: Apply permissions at the resource group level
-3. **Easier Cost Tracking**: Monitor and manage expenses for the application as a whole
-4. **Streamlined Lifecycle Management**: Deploy, update, and delete related resources together
+1. **Version-Controlled Infrastructure**: Your infrastructure configuration is stored in code and can be versioned
+2. **Reproducible Deployments**: Easily recreate your infrastructure in different environments
+3. **Infrastructure Documentation**: The Terraform files serve as documentation for your infrastructure
+4. **Automated Provisioning**: Resources are consistently created with the same configuration
+5. **State Management**: Terraform tracks the state of your infrastructure, making updates safer
 
-### Moving an Existing Static Web App to a New Resource Group
+### Modifying Resources
 
-If you already deployed the application to a different resource group and want to move it:
+To modify your Azure resources:
 
-1. Go to the Azure Portal and locate your Static Web App
-2. In the top menu, click on "Move" and then "Move to another resource group"
-3. Select your `healthcare-document-center-rg` resource group
-4. Click "OK" to confirm the move
-5. The move operation may take a few minutes to complete
+1. Update the Terraform configuration files
+2. Run `terraform plan` to see what changes will be made
+3. Run `terraform apply` to apply the changes
 
-### Resource Group Best Practices
+### Resource Group Best Practices with Terraform
 
-- Use consistent naming conventions for your resource groups
-- Apply appropriate tags for organization and billing
-- Consider using Azure Policy to enforce standards
-- Regularly review resource group permissions
+- Use variables for reusable configuration values
+- Apply tags for organization and billing
+- Use modules for reusable infrastructure components
+- Store Terraform state securely (consider using Terraform Cloud or Azure Storage)
+- Use workspaces for managing multiple environments
 
 ## Additional Resources
 
 - [Azure Static Web Apps Documentation](https://docs.microsoft.com/en-us/azure/static-web-apps/)
-- [Azure Resource Groups Documentation](https://docs.microsoft.com/en-us/azure/azure-resource-manager/management/manage-resource-groups-portal)
+- [Terraform Azure Provider Documentation](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs)
+- [Terraform Static Site Resource](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/static_site)
 - [Next.js Static Export Documentation](https://nextjs.org/docs/advanced-features/static-html-export)
 - [GitHub Actions Documentation](https://docs.github.com/en/actions)
+- [Terraform Best Practices](https://www.terraform-best-practices.com/)

@@ -200,30 +200,44 @@ The GitHub Actions workflow automatically:
 
 The workflow is defined in `.github/workflows/azure-deploy.yml`.
 
+#### Infrastructure as Code with Terraform
+
+This project uses Terraform to provision and manage Azure resources:
+
+- **Resource Group**: A dedicated resource group for all application resources
+- **Static Web App**: An Azure Static Web App for hosting the application
+
+Terraform configuration files are located in the `terraform/azure` directory.
+
+For detailed setup instructions, see [docs/AZURE_STATIC_WEB_APPS_GUIDE.md](docs/AZURE_STATIC_WEB_APPS_GUIDE.md)
+
 #### Required Azure Secret
 
 To enable automated deployment to Azure Static Web Apps, add this secret to your GitHub repository:
 
-- `AZURE_STATIC_WEB_APPS_API_TOKEN`: Your Azure Static Web Apps deployment token
-
-For detailed setup instructions, see [docs/AZURE_STATIC_WEB_APPS_GUIDE.md](docs/AZURE_STATIC_WEB_APPS_GUIDE.md)
+- `AZURE_STATIC_WEB_APPS_API_TOKEN`: Your Static Web Apps deployment token from Terraform output
 
 #### Finding Your Deployment URL
 
 After successful deployment, you can find your application URL:
 
-1. **In the GitHub Actions workflow output**:
+1. **From Terraform Output**:
+   ```bash
+   cd terraform/azure
+   terraform output static_web_app_url
+   ```
+
+2. **In the GitHub Actions workflow output**:
    - Go to your GitHub repository
    - Click on the "Actions" tab
    - Select the most recent successful workflow run
    - Look for the deployment URL in the "Deploy to Azure Static Web Apps" step
 
-2. **In the Azure Portal**:
+3. **In the Azure Portal**:
    - Log in to the [Azure Portal](https://portal.azure.com)
    - Navigate to the `healthcare-document-center-rg` resource group
    - Click on your Static Web App resource
    - On the overview page, find the URL labeled as "URL" or "Default domain"
-   - The URL typically follows the pattern: `https://{name}.azurestaticapps.net`
 
 ### Alternative Deployment Option (Vercel)
 
