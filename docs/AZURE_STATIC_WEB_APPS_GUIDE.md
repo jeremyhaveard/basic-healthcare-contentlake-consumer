@@ -208,16 +208,22 @@ Error: creating Static Site: ResourceNotFound: The Resource 'Microsoft.Web/stati
 
 This is a known issue with the Azure provider's polling mechanism when creating Static Web Apps. Try the following solutions:
 
-1. **Increase timeout and add retry logic** in your Terraform configuration:
+1. **Increase timeout for the Static Web App resource** in your Terraform configuration:
    ```hcl
-   # In terraform/azure/main.tf, modify the provider block:
-   provider "azurerm" {
-     features {}
-     subscription_id = var.subscription_id
-     # Add these parameters to increase timeout
-     client_timeouts {
-       create = "30m"  # Increase creation timeout
+   # In terraform/azure/main.tf, add a timeouts block to the resource:
+   resource "azurerm_static_web_app" "healthcare_doc_center" {
+     name                = "healthcare-document-center"
+     resource_group_name = azurerm_resource_group.healthcare_doc_center.name
+     location            = azurerm_resource_group.healthcare_doc_center.location
+     sku_tier            = "Standard"
+     tags                = var.tags
+     
+     # Add increased timeouts for resource creation and API polling
+     timeouts {
+       create = "30m"
        read   = "5m"
+       update = "30m"
+       delete = "30m"
      }
    }
    ```
