@@ -125,8 +125,15 @@ jobs:
         run: |
           cd terraform/azure
           DEPLOYMENT_TOKEN=$(terraform output -raw static_web_app_deployment_token || echo "")
-          echo "::add-mask::$DEPLOYMENT_TOKEN"
-          echo "deployment_token=$DEPLOYMENT_TOKEN" >> $GITHUB_OUTPUT
+          # Clean any debug information from token if present
+          CLEAN_TOKEN=$(echo "$DEPLOYMENT_TOKEN" | grep -v "debug" | head -n 1)
+          # If the token contains '::debug::' we need to extract just the token part
+          if [[ "$DEPLOYMENT_TOKEN" == *"::debug::"* ]]; then
+            CLEAN_TOKEN=$(echo "$DEPLOYMENT_TOKEN" | cut -d ':' -f1)
+          fi
+          echo "::add-mask::$CLEAN_TOKEN"
+          echo "deployment_token=$CLEAN_TOKEN" >> $GITHUB_OUTPUT
+          echo "Deployment token retrieved and cleaned (masked for security)"
   
   build_and_deploy:
     name: "Build and Deploy Application"

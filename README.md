@@ -248,7 +248,9 @@ For detailed instructions on verifying your deployment and troubleshooting commo
 The Healthcare Document Center is now deployed and available at:
 **[https://red-cliff-073c7330f.2.azurestaticapps.net](https://red-cliff-073c7330f.2.azurestaticapps.net)**
 
-For more information about the deployment, see [Deployment Success](./docs/DEPLOYMENT_SUCCESS.md).
+For more information about the deployment:
+- [Deployment Success Guide](./docs/DEPLOYMENT_SUCCESS.md) - Details about your deployed application
+- [Deployment Fixes Summary](./docs/DEPLOYMENT_FIXES_SUMMARY.md) - Summary of all fixes implemented for deployment issues
 
 ### Deployment Tools
 

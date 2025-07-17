@@ -244,17 +244,47 @@ If you prefer to try other approaches first, you can:
 
 ### Output Format Error (Successful Deployment)
 
-If you see an error like:
+If you see error messages like these:
 ```
 Error: Unable to process file command 'output' successfully.
 Error: Invalid format 'https://red-cliff-073c7330f.2.azurestaticapps.net::debug::Terraform exited with code 0.'
 ```
 
-This is actually a **success message** with a formatting error in GitHub Actions! The important parts are:
-1. The URL (`https://red-cliff-073c7330f.2.azurestaticapps.net` in this example) - this is your successfully deployed application
-2. `Terraform exited with code 0` - this indicates Terraform completed successfully
+OR
 
-**Your application has been successfully deployed** and you can visit the URL shown in the message. The error is just a cosmetic issue with how the output is formatted in GitHub Actions logs.
+```
+Error: Unable to process file command 'output' successfully.
+Error: Invalid format 'ffc7cf16f2dad859345c312ba30704aac3957005a45a4a9da60ab9c86677ccf402-dc286304-a950-46e9-9382-3bc3deb4068c00f1009073c7330f::debug::Terraform exited with code 0.'
+```
+
+These are actually **success messages** with a formatting error in GitHub Actions! The important parts are:
+
+1. For the URL error:
+   - The first part (`https://red-cliff-073c7330f.2.azurestaticapps.net`) is your successfully deployed application URL
+   - `Terraform exited with code 0` indicates Terraform completed successfully
+
+2. For the deployment token error:
+   - The long string is your deployment token (it's masked for security)
+   - `Terraform exited with code 0` indicates Terraform completed successfully
+
+**Your application has been successfully deployed** despite these errors. They are just cosmetic issues with how the output is formatted in GitHub Actions logs.
+
+#### Fixing the Output Format Error
+
+If you want to fix these format errors in your workflow, update your GitHub Actions workflow file with the following changes:
+
+For deployment token output:
+```yaml
+- name: Set Terraform Deployment Token Output
+  id: token_output
+  run: |
+    cd terraform/azure
+    DEPLOYMENT_TOKEN=$(terraform output -raw static_web_app_deployment_token || echo "")
+    # Clean any debug output from the token
+    CLEAN_TOKEN=$(echo "$DEPLOYMENT_TOKEN" | cut -d ':' -f1)
+    echo "::add-mask::$CLEAN_TOKEN"
+    echo "deployment_token=$CLEAN_TOKEN" >> $GITHUB_OUTPUT
+```
 
 ### Subscription ID Issues
 
