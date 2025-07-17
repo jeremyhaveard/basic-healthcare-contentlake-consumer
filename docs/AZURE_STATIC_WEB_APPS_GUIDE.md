@@ -242,6 +242,20 @@ If you prefer to try other approaches first, you can:
    ```
    If it appears in the list, the resource might have been created successfully despite the error. In this case, you can import it into Terraform state and continue.
 
+### Output Format Error (Successful Deployment)
+
+If you see an error like:
+```
+Error: Unable to process file command 'output' successfully.
+Error: Invalid format 'https://red-cliff-073c7330f.2.azurestaticapps.net::debug::Terraform exited with code 0.'
+```
+
+This is actually a **success message** with a formatting error in GitHub Actions! The important parts are:
+1. The URL (`https://red-cliff-073c7330f.2.azurestaticapps.net` in this example) - this is your successfully deployed application
+2. `Terraform exited with code 0` - this indicates Terraform completed successfully
+
+**Your application has been successfully deployed** and you can visit the URL shown in the message. The error is just a cosmetic issue with how the output is formatted in GitHub Actions logs.
+
 ### Subscription ID Issues
 
 If you see an error like:

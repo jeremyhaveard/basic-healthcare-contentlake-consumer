@@ -113,7 +113,11 @@ jobs:
         run: |
           cd terraform/azure
           APP_URL=$(terraform output -raw static_web_app_url || echo "not_available")
-          echo "app_url=$APP_URL" >> $GITHUB_OUTPUT
+          # Clean the URL if it contains debug info
+          CLEAN_URL=$(echo $APP_URL | cut -d ':' -f1)
+          echo "app_url=$CLEAN_URL" >> $GITHUB_OUTPUT
+          echo "Full URL output: $APP_URL"
+          echo "Cleaned URL: $CLEAN_URL"
           
       - name: Set Terraform Deployment Token Output
         id: token_output
@@ -182,9 +186,14 @@ jobs:
       - name: Display deployment URL
         run: |
           if [ "${{ steps.check_token.outputs.token_exists }}" == "true" ] && [ "${{ needs.terraform.outputs.app_url }}" != "not_available" ]; then
-            echo "Your application has been deployed successfully!"
-            echo "Deployment URL: ${{ needs.terraform.outputs.app_url }}"
-            echo "It may take a few minutes for the deployment to be fully available."
+            echo "::notice title=Deployment Success::Your application has been deployed successfully! 🎉"
+            echo "::notice title=Deployment URL::${{ needs.terraform.outputs.app_url }}"
+            echo ""
+            echo "✅ Your application has been deployed successfully!"
+            echo "🔗 Deployment URL: ${{ needs.terraform.outputs.app_url }}"
+            echo "⏱️ It may take a few minutes for the deployment to be fully available."
+            echo ""
+            echo "If the URL contains extra characters like '::debug::' please use only the actual URL portion."
           else 
             echo "::warning::Please check your Azure Portal to find the URL of your Static Web App."
           fi

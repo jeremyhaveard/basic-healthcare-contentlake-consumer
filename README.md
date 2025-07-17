@@ -243,7 +243,16 @@ After successful deployment, you can find your application URL:
 
 For detailed instructions on verifying your deployment and troubleshooting common issues, see [Deployment Verification Guide](./docs/DEPLOYMENT_VERIFICATION_GUIDE.md).
 
-You can also use our verification scripts to check for existing resources and import them into Terraform:
+### 🎉 Application Successfully Deployed!
+
+The Healthcare Document Center is now deployed and available at:
+**[https://red-cliff-073c7330f.2.azurestaticapps.net](https://red-cliff-073c7330f.2.azurestaticapps.net)**
+
+For more information about the deployment, see [Deployment Success](./docs/DEPLOYMENT_SUCCESS.md).
+
+### Deployment Tools
+
+You can use our verification scripts to check for existing resources and import them into Terraform:
 ```bash
 # Check if resources exist and import them if found
 ./scripts/check-and-import-resources.sh
