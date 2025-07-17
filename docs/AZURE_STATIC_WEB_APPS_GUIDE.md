@@ -242,49 +242,60 @@ If you prefer to try other approaches first, you can:
    ```
    If it appears in the list, the resource might have been created successfully despite the error. In this case, you can import it into Terraform state and continue.
 
+
 ### Output Format Error (Successful Deployment)
 
 If you see error messages like these:
 ```
 Error: Unable to process file command 'output' successfully.
-Error: Invalid format 'https://red-cliff-073c7330f.2.azurestaticapps.net::debug::Terraform exited with code 0.'
+Error: Invalid format 'https://<your-app>.azurestaticapps.net::debug::Terraform exited with code 0.'
 ```
-
-OR
-
+or
 ```
 Error: Unable to process file command 'output' successfully.
-Error: Invalid format 'ffc7cf16f2dad859345c312ba30704aac3957005a45a4a9da60ab9c86677ccf402-dc286304-a950-46e9-9382-3bc3deb4068c00f1009073c7330f::debug::Terraform exited with code 0.'
+Error: Invalid format '<deployment-token>::debug::Terraform exited with code 0.'
 ```
 
-These are actually **success messages** with a formatting error in GitHub Actions! The important parts are:
+These are **not actual deployment failures**. They are cosmetic formatting errors in GitHub Actions. The important details are:
 
-1. For the URL error:
-   - The first part (`https://red-cliff-073c7330f.2.azurestaticapps.net`) is your successfully deployed application URL
-   - `Terraform exited with code 0` indicates Terraform completed successfully
+- The URL (e.g., `https://<your-app>.azurestaticapps.net`) is your deployed application.
+- The long string is your deployment token (masked for security).
+- `Terraform exited with code 0` means the deployment was successful.
 
-2. For the deployment token error:
-   - The long string is your deployment token (it's masked for security)
-   - `Terraform exited with code 0` indicates Terraform completed successfully
+**Action:**
+- Visit the URL shown in the message to verify your app is live.
+- Ignore the formatting error unless you need to clean up the workflow output (see below).
 
-**Your application has been successfully deployed** despite these errors. They are just cosmetic issues with how the output is formatted in GitHub Actions logs.
-
-#### Fixing the Output Format Error
-
-If you want to fix these format errors in your workflow, update your GitHub Actions workflow file with the following changes:
-
-For deployment token output:
+#### How to Fix Output Format Errors in GitHub Actions
+Update your workflow to clean debug info from outputs:
 ```yaml
 - name: Set Terraform Deployment Token Output
   id: token_output
   run: |
     cd terraform/azure
     DEPLOYMENT_TOKEN=$(terraform output -raw static_web_app_deployment_token || echo "")
-    # Clean any debug output from the token
+    # Remove any debug info
     CLEAN_TOKEN=$(echo "$DEPLOYMENT_TOKEN" | cut -d ':' -f1)
     echo "::add-mask::$CLEAN_TOKEN"
     echo "deployment_token=$CLEAN_TOKEN" >> $GITHUB_OUTPUT
 ```
+
+---
+
+### Recovery Steps After Deleting Resource Group
+
+If you have deleted the resource group in Azure, you must:
+
+1. **Re-run your GitHub Actions workflow** (or run `terraform apply` locally) to recreate all resources from scratch.
+2. **Check for any Terraform state files** (`terraform.tfstate`):
+   - If the state file still references the deleted resources, run `terraform state rm <resource>` to remove them before re-applying.
+3. **Verify Azure Portal** after deployment to confirm the resource group and Static Web App are recreated.
+4. **If you see ResourceNotFound errors** after deletion, wait a few minutes and retry. Azure may take time to fully clean up deleted resources.
+5. **If you use remote state (e.g., Azure Storage)**, ensure the backend is accessible and not referencing stale resources.
+
+**Best Practice:**
+- Always commit and push your latest Terraform files before running the workflow.
+- If you manually delete resources, always clean up your Terraform state before re-deploying.
 
 ### Subscription ID Issues
 
