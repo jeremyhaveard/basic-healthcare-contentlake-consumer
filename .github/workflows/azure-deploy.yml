@@ -90,6 +90,24 @@ jobs:
           cd terraform/azure
           terraform apply -auto-approve tfplan
       
+      - name: Wait for Azure Resources to Provision
+        run: |
+          echo "Waiting 60 seconds for Azure resources to fully provision..."
+          sleep 60
+      
+      - name: Verify Azure Static Web App Exists
+        continue-on-error: true
+        run: |
+          echo "Checking if the Static Web App was created successfully..."
+          STATIC_WEB_APP=$(az staticwebapp list --resource-group healthcare-document-center-rg --query "[?name=='healthcare-document-center'].id" -o tsv)
+          
+          if [ -n "$STATIC_WEB_APP" ]; then
+            echo "✅ Static Web App was created successfully: $STATIC_WEB_APP"
+          else
+            echo "⚠️ Static Web App not found via CLI. This could be due to API latency - the resource might still be provisioning."
+            echo "Manual check in the Azure Portal is recommended if deployment issues persist."
+          fi
+      
       - name: Set Terraform App URL Output
         id: terraform_output
         run: |

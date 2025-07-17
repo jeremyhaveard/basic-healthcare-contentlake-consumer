@@ -1,6 +1,21 @@
 # Deployment Verification Guide
 
-This guide helps you verify the status of your deployment and locate your deployed application URL after using GitHub Actions to deploy the Healthcare Document Center to Azure Static Web Apps.
+This guide helps you verify the stat### Check for deployment issues
+   - Look for errors in the "Deploy to Azure Static Web Apps" step
+   - Verify the deployment token was correctly passed from Terraform to GitHub Actions
+
+4. **Check for ResourceNotFound errors**
+   - If you see a "ResourceNotFound" error during Static Web App creation, this could be due to Azure API timing issues
+   - Check in the Azure Portal if the resource was actually created despite the error
+   - If the resource exists, you can manually import it into Terraform state:
+     ```bash
+     cd terraform/azure
+     terraform import azurerm_static_web_app.healthcare_doc_center /subscriptions/YOUR-SUBSCRIPTION-ID/resourceGroups/healthcare-document-center-rg/providers/Microsoft.Web/staticSites/healthcare-document-center
+     ```
+
+5. **Check for application build issues**
+   - Review the "Build" step in the workflow for any errors
+   - Verify the application builds successfully locally with `npm run build`our deployment and locate your deployed application URL after using GitHub Actions to deploy the Healthcare Document Center to Azure Static Web Apps.
 
 ## Finding Your Deployment URL
 

@@ -1,6 +1,12 @@
 provider "azurerm" {
   features {}
   subscription_id = var.subscription_id
+  
+  # Add increased timeouts to handle Azure Static Web App creation delays
+  client_timeouts {
+    create = "30m"  # Increased timeout for resource creation
+    read   = "5m"   # Increased timeout for resource reading
+  }
 }
 
 resource "azurerm_resource_group" "healthcare_doc_center" {

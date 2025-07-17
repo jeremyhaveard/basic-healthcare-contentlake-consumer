@@ -243,6 +243,15 @@ After successful deployment, you can find your application URL:
 
 For detailed instructions on verifying your deployment and troubleshooting common issues, see [Deployment Verification Guide](./docs/DEPLOYMENT_VERIFICATION_GUIDE.md).
 
+You can also use our verification script to check for existing resources and import them into Terraform:
+```bash
+# Make the script executable if needed
+chmod +x scripts/verify-and-import-resources.sh
+
+# Run the verification script
+./scripts/verify-and-import-resources.sh
+```
+
 ### Manual Deployment
 
 If needed, you can also deploy manually using [Azure Static Web Apps](https://azure.microsoft.com/en-us/services/app-service/static/).

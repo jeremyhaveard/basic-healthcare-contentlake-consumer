@@ -199,6 +199,41 @@ This means the Azure resource already exists but isn't tracked in your Terraform
 
 3. **Run Terraform apply again** after importing the resources.
 
+### ResourceNotFound Error During Creation
+
+If you see an error like:
+```
+Error: creating Static Site: ResourceNotFound: The Resource 'Microsoft.Web/staticSites/healthcare-document-center' under resource group 'healthcare-document-center-rg' was not found.
+```
+
+This is a known issue with the Azure provider's polling mechanism when creating Static Web Apps. Try the following solutions:
+
+1. **Increase timeout and add retry logic** in your Terraform configuration:
+   ```hcl
+   # In terraform/azure/main.tf, modify the provider block:
+   provider "azurerm" {
+     features {}
+     subscription_id = var.subscription_id
+     # Add these parameters to increase timeout
+     client_timeouts {
+       create = "30m"  # Increase creation timeout
+       read   = "5m"
+     }
+   }
+   ```
+
+2. **Create the Static Web App in the Azure Portal first**, then import it into Terraform:
+   ```bash
+   # Create the app in portal first, then import
+   terraform import azurerm_static_web_app.healthcare_doc_center /subscriptions/YOUR-SUBSCRIPTION-ID/resourceGroups/healthcare-document-center-rg/providers/Microsoft.Web/staticSites/healthcare-document-center
+   ```
+
+3. **Check if the resource was actually created** despite the error:
+   ```bash
+   az staticwebapp list --resource-group healthcare-document-center-rg
+   ```
+   If it appears in the list, the resource might have been created successfully despite the error. In this case, you can import it into Terraform state and continue.
+
 ### Subscription ID Issues
 
 If you see an error like:
