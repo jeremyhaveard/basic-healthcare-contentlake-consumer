@@ -7,7 +7,7 @@ variable "subscription_id" {
 variable "location" {
   description = "The Azure region where resources will be created"
   type        = string
-  default     = "eastus"
+  default     = "eastus2"  # Changed from eastus to eastus2 which is supported for Static Web Apps
 }
 
 variable "tags" {

@@ -241,6 +241,8 @@ After successful deployment, you can find your application URL:
    - Click on your Static Web App resource
    - On the overview page, find the URL labeled as "URL" or "Default domain"
 
+For detailed instructions on verifying your deployment and troubleshooting common issues, see [Deployment Verification Guide](./docs/DEPLOYMENT_VERIFICATION_GUIDE.md).
+
 ### Manual Deployment
 
 If needed, you can also deploy manually using [Azure Static Web Apps](https://azure.microsoft.com/en-us/services/app-service/static/).

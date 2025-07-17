@@ -140,6 +140,27 @@ This means you're using a property that doesn't match the resource type. For `az
 - Use `sku_tier` (not `sku_name`) for the pricing tier
 - Valid values include "Free" or "Standard"
 
+### Region Availability Error
+
+If you see an error about location not being available:
+```
+Error: LocationNotAvailableForResourceType: The provided location 'eastus' is not available for resource type 'Microsoft.Web/staticSites'. List of available regions for the resource type is 'westus2,centralus,eastus2,westeurope,eastasia'.
+```
+
+This means Azure Static Web Apps aren't available in your selected region. You need to:
+
+1. **Change the location variable** in `terraform/azure/variables.tf` to one of the supported regions:
+   - westus2
+   - centralus
+   - eastus2
+   - westeurope
+   - eastasia
+
+2. **If you've already created a resource group** in an unsupported region, you'll need to:
+   - Delete the existing resource group
+   - Create a new one in a supported region
+   - Or create the Static Web App in a different resource group in a supported region
+
 Or if you see an error about an incorrect attribute name:
 ```
 Error: Unsupported attribute
