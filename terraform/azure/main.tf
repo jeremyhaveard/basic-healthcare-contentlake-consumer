@@ -25,5 +25,5 @@ output "static_web_app_deployment_token" {
 
 # Output the Static Web App URL
 output "static_web_app_url" {
-  value = "https://${azurerm_static_web_app.healthcare_doc_center.default_hostname}"
+  value = "https://${azurerm_static_web_app.healthcare_doc_center.default_host_name}"
 }

@@ -140,6 +140,20 @@ This means you're using a property that doesn't match the resource type. For `az
 - Use `sku_tier` (not `sku_name`) for the pricing tier
 - Valid values include "Free" or "Standard"
 
+Or if you see an error about an incorrect attribute name:
+```
+Error: Unsupported attribute
+│ 
+│   on main.tf line 28, in output "static_web_app_url":
+│   28:   value = "https://${azurerm_static_web_app.healthcare_doc_center.default_hostname}"
+│ 
+│ This object has no argument, nested block, or exported attribute named "default_hostname".
+```
+
+Pay close attention to the exact attribute names:
+- Use `default_host_name` (with underscores) not `default_hostname`
+- Terraform will often suggest the correct name in the error message
+
 ### Subscription ID Issues
 
 If you see an error like:

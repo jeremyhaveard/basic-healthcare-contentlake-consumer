@@ -11,8 +11,16 @@ This directory contains Terraform configurations for provisioning the Azure infr
 
 - **Resource Group**: `healthcare-document-center-rg` - A dedicated resource group for all application resources
 - **Static Web App**: `healthcare-document-center` - An Azure Static Web App for hosting the application
-  - Uses Standard tier for production workloads
+  - Uses Standard tier for production workloads (`sku_tier = "Standard"`)
   - Configured with proper API key outputs for deployment
+  
+## Important Resource Attributes
+
+For `azurerm_static_web_app`, common attributes include:
+- `name` - The name of the Static Web App resource
+- `sku_tier` - The pricing tier ("Free" or "Standard")
+- `api_key` - The deployment token for GitHub Actions
+- `default_host_name` - The hostname where the app is deployed
 
 ## Automated Deployment
 
