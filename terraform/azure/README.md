@@ -1,6 +1,6 @@
 # Terraform Configuration for Healthcare Document Center
 
-This directory contains Terraform configurations for provisioning the Azure infrastructure required for the Healthcare Document Center application.
+This directory contains Terraform configurations for provisioning the Azure infrastructure required for the Healthcare Document Center application. The infrastructure is automatically deployed through GitHub Actions as part of the CI/CD pipeline.
 
 ## Directory Structure
 
@@ -12,9 +12,18 @@ This directory contains Terraform configurations for provisioning the Azure infr
 - **Resource Group**: `healthcare-document-center-rg` - A dedicated resource group for all application resources
 - **Static Web App**: `healthcare-document-center` - An Azure Static Web App for hosting the application
 
-## Usage
+## Automated Deployment
 
-Navigate to this directory and run:
+The infrastructure is automatically provisioned when code is pushed to the main branch:
+
+1. GitHub Actions workflow runs the Terraform configuration
+2. Azure resources are created or updated
+3. The deployment token is passed to the next job for application deployment
+4. The application is built and deployed to Azure Static Web Apps
+
+## Manual Usage
+
+You can also run Terraform commands manually for testing or special cases:
 
 ```bash
 # Initialize Terraform
@@ -31,16 +40,25 @@ After applying, Terraform will output:
 - `static_web_app_deployment_token`: The deployment token for GitHub Actions (sensitive)
 - `static_web_app_url`: The URL where your application is deployed
 
-## Important Notes
+## Required Azure Credentials
 
-- The deployment token is sensitive and should be kept secure
-- Add the deployment token to GitHub repository secrets as `AZURE_STATIC_WEB_APPS_API_TOKEN`
-- The Terraform state file contains sensitive information and should not be committed to version control
+To run Terraform, either through GitHub Actions or locally, you need Azure credentials:
+
+- For GitHub Actions: Add your service principal credentials as `AZURE_CREDENTIALS` secret
+- For local use: Authenticate using `az login` or environment variables
+
+## State Management
+
+Currently, the Terraform state is managed locally. For production environments, consider:
+
+1. Adding a remote backend configuration to `main.tf`
+2. Using Azure Storage for state management
+3. Implementing state locking
 
 ## Additional Configuration
 
 You can modify the following variables in `variables.tf`:
-- `location`: The Azure region where resources will be created
+- `location`: The Azure region where resources will be created (default: eastus)
 - `tags`: Tags to apply to all resources
 
 For more advanced configurations, see the [Terraform Azure Provider Documentation](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs).

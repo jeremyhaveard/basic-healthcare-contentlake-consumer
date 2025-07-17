@@ -12,119 +12,60 @@ This guide provides step-by-step instructions for setting up Azure Static Web Ap
 4. [Terraform](https://www.terraform.io/downloads.html) installed (version 1.0.0 or later)
 5. [Azure CLI](https://docs.microsoft.com/en-us/cli/azure/install-azure-cli) installed
 
-## Step 1: Set Up Terraform Configuration
+## Understanding the CI/CD Workflow with Terraform
 
-Create a new directory in your project for Terraform configurations:
+When you commit code to the GitHub repository, the CI/CD pipeline automatically handles both the infrastructure provisioning (using Terraform) and application deployment (to Azure Static Web Apps).
 
-```bash
-mkdir -p terraform/azure
+### Terraform Infrastructure Files
+
+The Terraform configurations for Azure resources are maintained in the repository at:
+
+```
+terraform/azure/
+├── main.tf          # Main resource definitions
+├── variables.tf     # Variable declarations 
 ```
 
-### Create Terraform Files
+These files define the Azure infrastructure needed for the application:
 
-Create the following Terraform configuration files:
+- A dedicated resource group
+- The Azure Static Web App resource
+- Configuration outputs including URLs and deployment tokens
 
-#### `terraform/azure/main.tf`
+### How the Automated CI/CD Works
 
-```terraform
-provider "azurerm" {
-  features {}
-}
+1. **Code Pushed to GitHub**: When you commit and push code to the main branch
+2. **GitHub Actions Workflow Triggered**: The workflow defined in `.github/workflows/` starts automatically
+3. **Terraform Apply Stage**: The workflow runs `terraform apply` to ensure infrastructure exists
+4. **Application Build Stage**: Next.js application is built
+5. **Deployment Stage**: The built application is deployed to Azure Static Web Apps
 
-resource "azurerm_resource_group" "healthcare_doc_center" {
-  name     = "healthcare-document-center-rg"
-  location = var.location
-  tags     = var.tags
-}
+The workflow retrieves any necessary secrets from GitHub repository secrets, so you don't need to manually run Terraform commands or manage the deployment token.
 
-resource "azurerm_static_site" "healthcare_doc_center" {
-  name                = "healthcare-document-center"
-  resource_group_name = azurerm_resource_group.healthcare_doc_center.name
-  location            = azurerm_resource_group.healthcare_doc_center.location
-  sku_tier            = "Standard"
-  sku_size            = "Standard"
-  tags                = var.tags
-}
+## Initial Setup of Deployment Token
 
-# Output the Static Web App deployment token
-output "static_web_app_deployment_token" {
-  value     = azurerm_static_site.healthcare_doc_center.api_key
-  sensitive = true
-}
+The deployment token is normally handled automatically by the CI/CD pipeline. However, there may be an initial bootstrap process where the token needs to be manually added once:
 
-# Output the Static Web App URL
-output "static_web_app_url" {
-  value = azurerm_static_site.healthcare_doc_center.default_host_name
-}
-```
+### For CI/CD Administrators (One-time Setup)
 
-#### `terraform/azure/variables.tf`
+If you're setting up the CI/CD pipeline for the first time:
 
-```terraform
-variable "location" {
-  description = "The Azure region where resources will be created"
-  type        = string
-  default     = "eastus"
-}
+1. **Run Terraform Once**: A CI/CD administrator may need to run Terraform once to initialize the infrastructure
+2. **Extract the Token**: Get the deployment token from Terraform output or the Azure Portal
+3. **Add to GitHub Secrets**: Add the token to GitHub repository secrets
 
-variable "tags" {
-  description = "Tags to apply to all resources"
-  type        = map(string)
-  default = {
-    environment = "production"
-    application = "healthcare-document-center"
-    managed_by  = "terraform"
-  }
-}
-```
+This is typically a one-time setup done by the DevOps team.
 
-## Step 2: Initialize and Apply Terraform Configuration
+### Retrieving the Token (if needed)
 
-Navigate to the terraform directory and initialize Terraform:
-
-```bash
-cd terraform/azure
-terraform init
-```
-
-Preview the changes that will be made:
-
-```bash
-terraform plan
-```
-
-Apply the configuration to create the resources:
-
-```bash
-terraform apply
-```
-
-When prompted, type `yes` to confirm the creation of the resources.
-
-After the resources are created, Terraform will output the Static Web App URL and deployment token. Save the deployment token securely as you'll need it for GitHub Actions.
-
-## Step 3: Get the Deployment Token
-
-### Option A: From Terraform Output
-
-After applying the Terraform configuration, the deployment token is available as an output:
-
-```bash
-terraform output static_web_app_deployment_token
-```
-
-This token is your `AZURE_STATIC_WEB_APPS_API_TOKEN`.
-
-### Option B: From Azure Portal (if needed)
-
-If you need to retrieve the token later:
+If you need to retrieve the token manually:
 
 1. Go to your Static Web App in the Azure Portal
 2. Click on "Overview" 
 3. In the top bar, click on "Manage deployment token"
 4. Copy the deployment token (this is your `AZURE_STATIC_WEB_APPS_API_TOKEN`)
 
-## Step 4: Add the Token to GitHub Secrets
+## GitHub Secrets Configuration
 
 1. Go to your GitHub repository
 2. Click on "Settings" tab
@@ -134,22 +75,28 @@ If you need to retrieve the token later:
 6. For the value, paste the deployment token you copied
 7. Click "Add secret"
 
-## Step 5: Trigger the Deployment
+## Automated CI/CD Workflow
 
-The GitHub Actions workflow is already set up. To trigger a deployment:
+The GitHub Actions workflow is already set up to handle both infrastructure and application deployment. The deployment is triggered automatically when:
 
-1. Push a commit to the `main` branch, or
-2. Go to the "Actions" tab in your GitHub repository
-3. Select the "Deploy to Azure Static Web Apps" workflow
-4. Click "Run workflow" and select the `main` branch
+1. You push a commit to the `main` branch, or
+2. You can manually trigger it from the "Actions" tab in your GitHub repository
 
-## What Happens During Deployment
+### GitHub Actions Workflow Overview
 
-1. GitHub Actions checks out your code
-2. Node.js is set up and dependencies are installed
-3. The `next.config.js` file is configured for static export
-4. The application is built with `npm run build`
-5. The static files are deployed to Azure Static Web Apps
+The workflow file `.github/workflows/azure-deploy.yml` handles:
+
+1. **Infrastructure Provisioning**:
+   - Sets up Terraform
+   - Initializes the Terraform backend
+   - Runs Terraform plan and apply to ensure infrastructure is up-to-date
+
+2. **Application Deployment**:
+   - Checks out your code
+   - Sets up Node.js and installs dependencies
+   - Configures the `next.config.js` file for static export
+   - Builds the application with `npm run build`
+   - Deploys the static files to Azure Static Web App using the deployment token
 
 ## Troubleshooting
 

@@ -1,0 +1,82 @@
+# Healthcare Document Center with Terraform-Powered CI/CD
+
+A modern web application for searching and uploading healthcare documents, deployed on Azure Static Web Apps with infrastructure managed by Terraform through GitHub Actions CI/CD.
+
+## ✨ Features
+
+- **Document Search**: Advanced search with filters for document type and date range
+- **Dual Upload Methods**: Support for Azure Blob Storage and REST API uploads
+- **Automated Deployment**: CI/CD with GitHub Actions and Terraform
+- **Infrastructure as Code**: Azure resources managed with Terraform
+- **Type Safety**: Full TypeScript implementation with strict type checking
+- **Component Architecture**: Modular, reusable components following React best practices
+- **Responsive Design**: Mobile-first design with Tailwind CSS
+- **Accessibility**: ARIA labels, keyboard navigation, and screen reader support
+
+## 🛠 Tech Stack
+
+- **Frontend**: React 18 with Next.js 15 (App Router, Static Export)
+- **Language**: TypeScript with strict type checking
+- **Styling**: Tailwind CSS with custom utility classes
+- **Icons**: Lucide React for consistent iconography
+- **Hosting**: Azure Static Web Apps
+- **IaC**: Terraform for infrastructure provisioning
+- **CI/CD**: GitHub Actions for automated deployment
+- **Build Tools**: Next.js with Turbopack for fast development
+- **Code Quality**: ESLint with Next.js and TypeScript rules
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js 18.17 or later
+- npm, yarn, or pnpm
+- Azure account with subscription
+- GitHub account
+
+### Local Development
+
+```bash
+# Clone the repository
+git clone <repository-url>
+cd basic-healthcare-contentlake-consumer
+
+# Install dependencies
+npm install
+
+# Start the development server
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) to view the application.
+
+### Infrastructure and Deployment
+
+The application is automatically deployed to Azure Static Web Apps when code is committed to the main branch. The infrastructure is managed by Terraform through GitHub Actions.
+
+For detailed information about the deployment process, see:
+
+- [Azure Static Web Apps with Terraform Guide](./docs/AZURE_STATIC_WEB_APPS_WITH_TERRAFORM.md)
+
+## 📄 Documentation
+
+Additional documentation:
+
+- [Project Structure](./docs/PROJECT_STRUCTURE.md)
+- [Component Architecture](./docs/COMPONENT_ARCHITECTURE.md)
+- [Terraform Infrastructure](./terraform/azure/README.md)
+
+## 🧪 Testing
+
+```bash
+# Run tests
+npm run test
+```
+
+## 🤝 Contributing
+
+Please read [CONTRIBUTING.md](./docs/CONTRIBUTING.md) for details on our code of conduct and the process for submitting pull requests.
+
+## 📝 License
+
+This project is licensed under the MIT License - see the [LICENSE](./LICENSE) file for details.

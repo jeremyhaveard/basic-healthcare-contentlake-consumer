@@ -1,0 +1,32 @@
+# Healthcare Document Center Deployment Setup
+
+The Healthcare Document Center web application has been configured with a complete CI/CD pipeline using GitHub Actions for automated deployment to Azure Static Web Apps. The infrastructure is managed using Terraform.
+
+## Configured Components:
+
+1. **GitHub Actions Workflow**:
+   - Location: `.github/workflows/azure-deploy.yml`
+   - Function: Provisions infrastructure with Terraform and deploys the application
+
+2. **Terraform Configuration**:
+   - Location: `terraform/azure/`
+   - Resources: Azure Resource Group and Azure Static Web App
+
+3. **Documentation**:
+   - Azure Static Web Apps Guide: `docs/AZURE_STATIC_WEB_APPS_WITH_TERRAFORM.md`
+   - Azure Credentials Setup: `docs/AZURE_CREDENTIALS_SETUP.md`
+   - Terraform README: `terraform/azure/README.md`
+
+4. **Application Configuration**:
+   - Static Web App config: `staticwebapp.config.json`
+   - Next.js config updated for static export
+
+## Required Steps:
+
+1. Set up Azure service principal and add credentials to GitHub repository secrets
+2. Push code to main branch to trigger deployment
+3. Check GitHub Actions output for deployment URL
+
+The application will be automatically deployed when code is committed to the main branch. The infrastructure is provisioned first using Terraform, then the application is built and deployed to Azure Static Web Apps.
+
+For more detailed information, refer to the documentation files.
