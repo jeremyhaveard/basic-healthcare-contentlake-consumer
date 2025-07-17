@@ -42,6 +42,43 @@ jobs:
           SUBSCRIPTION_ID=$(az account show --query id -o tsv)
           echo "subscription_id=$SUBSCRIPTION_ID" >> $GITHUB_OUTPUT
       
+      - name: Check for Existing Resources
+        id: check_resources
+        continue-on-error: true
+        run: |
+          RESOURCE_GROUP=$(az group show --name healthcare-document-center-rg --query id -o tsv 2>/dev/null || echo "")
+          if [ -n "$RESOURCE_GROUP" ]; then
+            echo "resource_group_exists=true" >> $GITHUB_OUTPUT
+            echo "Found existing resource group: $RESOURCE_GROUP"
+          else
+            echo "resource_group_exists=false" >> $GITHUB_OUTPUT
+            echo "No existing resource group found"
+          fi
+          
+          STATIC_WEB_APP=$(az staticwebapp list --resource-group healthcare-document-center-rg --query "[?name=='healthcare-document-center'].id" -o tsv 2>/dev/null || echo "")
+          if [ -n "$STATIC_WEB_APP" ]; then
+            echo "static_web_app_exists=true" >> $GITHUB_OUTPUT
+            echo "Found existing static web app: $STATIC_WEB_APP"
+          else
+            echo "static_web_app_exists=false" >> $GITHUB_OUTPUT
+            echo "No existing static web app found"
+          fi
+      
+      - name: Import Existing Resources
+        if: steps.check_resources.outputs.resource_group_exists == 'true'
+        continue-on-error: true
+        run: |
+          cd terraform/azure
+          # Import resource group if it exists
+          echo "Importing resource group..."
+          terraform import -var="subscription_id=${{ steps.get_subscription.outputs.subscription_id }}" azurerm_resource_group.healthcare_doc_center "/subscriptions/${{ steps.get_subscription.outputs.subscription_id }}/resourceGroups/healthcare-document-center-rg" || echo "Import failed, but continuing..."
+          
+          # Import static web app if it exists
+          if [ "${{ steps.check_resources.outputs.static_web_app_exists }}" == "true" ]; then
+            echo "Importing static web app..."
+            terraform import -var="subscription_id=${{ steps.get_subscription.outputs.subscription_id }}" azurerm_static_web_app.healthcare_doc_center "/subscriptions/${{ steps.get_subscription.outputs.subscription_id }}/resourceGroups/healthcare-document-center-rg/providers/Microsoft.Web/staticSites/healthcare-document-center" || echo "Import failed, but continuing..."
+          fi
+      
       - name: Terraform Plan
         run: |
           cd terraform/azure

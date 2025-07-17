@@ -156,6 +156,28 @@ Pay close attention to the exact attribute names:
 
 
 
+### Existing Resource Error
+
+If you see an error like:
+```
+Error: A resource with the ID "/subscriptions/[SUBSCRIPTION_ID]/resourceGroups/healthcare-document-center-rg" already exists - to be managed via Terraform this resource needs to be imported into the State.
+```
+
+This means the Azure resource already exists but isn't tracked in your Terraform state. You need to import it:
+
+1. **Import the existing resource group**:
+   ```bash
+   cd terraform/azure
+   terraform import azurerm_resource_group.healthcare_doc_center /subscriptions/YOUR-SUBSCRIPTION-ID/resourceGroups/healthcare-document-center-rg
+   ```
+
+2. **Import the existing static web app** (if applicable):
+   ```bash
+   terraform import azurerm_static_web_app.healthcare_doc_center /subscriptions/YOUR-SUBSCRIPTION-ID/resourceGroups/healthcare-document-center-rg/providers/Microsoft.Web/staticSites/healthcare-document-center
+   ```
+
+3. **Run Terraform apply again** after importing the resources.
+
 ### Subscription ID Issues
 
 If you see an error like:

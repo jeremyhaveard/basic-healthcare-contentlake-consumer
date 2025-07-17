@@ -14,6 +14,22 @@ This directory contains Terraform configurations for provisioning the Azure infr
   - Uses Standard tier for production workloads (`sku_tier = "Standard"`)
   - Configured with proper API key outputs for deployment
   
+## Working with Existing Resources
+
+If you've already created resources manually or they exist from a previous deployment:
+
+1. **Import the resource group**:
+   ```bash
+   terraform import azurerm_resource_group.healthcare_doc_center /subscriptions/YOUR-SUBSCRIPTION-ID/resourceGroups/healthcare-document-center-rg
+   ```
+
+2. **Import the static web app**:
+   ```bash
+   terraform import azurerm_static_web_app.healthcare_doc_center /subscriptions/YOUR-SUBSCRIPTION-ID/resourceGroups/healthcare-document-center-rg/providers/Microsoft.Web/staticSites/healthcare-document-center
+   ```
+
+After importing, Terraform will manage these existing resources. The GitHub Actions workflow will automatically attempt to import existing resources if they're detected.
+
 ## Important Resource Attributes
 
 For `azurerm_static_web_app`, common attributes include:
