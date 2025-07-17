@@ -206,7 +206,7 @@ To enable automated deployment to Azure Static Web Apps, add this secret to your
 
 - `AZURE_STATIC_WEB_APPS_API_TOKEN`: Your Azure Static Web Apps deployment token
 
-For detailed setup instructions, see [docs/AZURE_DEPLOYMENT_SETUP.md](docs/AZURE_DEPLOYMENT_SETUP.md)
+For detailed setup instructions, see [docs/AZURE_STATIC_WEB_APPS_GUIDE.md](docs/AZURE_STATIC_WEB_APPS_GUIDE.md)
 
 ### Alternative Deployment Option (Vercel)
 

@@ -63,12 +63,29 @@ The GitHub Actions workflow is already set up. To trigger a deployment:
 
 ## Troubleshooting
 
-If deployment fails, check the following:
+### Missing Deployment Token Error
+
+If you see an error like this:
+```
+DeploymentId: 54600671-7c36-4a5b-a2ee-0dcc397e3b93
+deployment_token was not provided.
+The deployment_token is required for deploying content.
+```
+
+Follow these steps:
+
+1. Create an Azure Static Web App in the Azure Portal first (see Step 1 above)
+2. Get the deployment token from your Azure Static Web App (see Step 2 above)
+3. Add the token to your GitHub repository secrets as `AZURE_STATIC_WEB_APPS_API_TOKEN` (see Step 3 above)
+4. Run the workflow again
+
+### Other Common Issues
 
 1. Ensure the `AZURE_STATIC_WEB_APPS_API_TOKEN` is correctly set in GitHub secrets
 2. Check the GitHub Actions logs for specific error messages
 3. Verify that your Next.js application builds successfully locally with `npm run build`
 4. Check if the Azure Static Web App resource is properly created in Azure Portal
+5. If you created the Azure Static Web App through the portal with GitHub integration, you may need to disable that integration to avoid conflicts
 
 ## Additional Resources
 
