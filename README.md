@@ -1,25 +1,26 @@
 # Healthcare Document Center
 
-A modern web application built with React, Next.js, and Tailwind CSS following industry best practices for searching and uploading healthcare documents. This application provides a clean, focused interface for healthcare organizations to manage their document repositories.
+A modern web application built with React, Next.js, and Tailwind CSS for searching and uploading healthcare documents. This application is deployed to Azure Static Web Apps through an automated CI/CD pipeline with Terraform infrastructure as code.
 
 ## ✨ Features
 
 - **Document Search**: Advanced search with filters for document type and date range
 - **Dual Upload Methods**: Support for Azure Blob Storage and REST API uploads
+- **Azure Deployment**: Deployed to Azure Static Web Apps
+- **Infrastructure as Code**: Azure resources managed with Terraform
 - **Type Safety**: Full TypeScript implementation with strict type checking
-- **Component Architecture**: Modular, reusable components following React best practices
-- **Custom Hooks**: Separation of concerns with custom React hooks
+- **Component Architecture**: Modular, reusable components
 - **Responsive Design**: Mobile-first design with Tailwind CSS
 - **Error Handling**: Comprehensive error boundaries and user feedback
 - **Accessibility**: ARIA labels, keyboard navigation, and screen reader support
 
 ## 🛠 Tech Stack
 
-- **Frontend**: React 18 with Next.js 15 (App Router)
+- **Frontend**: React 18 with Next.js 15 (App Router, Static Export)
 - **Language**: TypeScript with strict type checking
 - **Styling**: Tailwind CSS with custom utility classes
-- **Icons**: Lucide React for consistent iconography
-- **State Management**: Custom React hooks with proper state management
+- **Hosting**: Azure Static Web Apps with Terraform
+- **CI/CD**: GitHub Actions for automated deployment
 - **Build Tools**: Next.js with Turbopack for fast development
 - **Code Quality**: ESLint with Next.js and TypeScript rules
 
@@ -63,8 +64,9 @@ src/
 
 - Node.js 18.17 or later
 - npm, yarn, or pnpm
+- Azure account with subscription
 
-### Installation
+### Local Development
 
 ```bash
 # Clone the repository
@@ -80,15 +82,15 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) to view the application.
 
-### Building for Production
+### Deployment
 
-```bash
-# Create an optimized production build
-npm run build
+This project is deployed to Azure Static Web Apps with infrastructure managed by Terraform:
 
-# Start the production server
-npm start
-```
+- **Complete Infrastructure as Code**: All Azure resources defined in Terraform
+- **Automated CI/CD Pipeline**: Deployment handled by GitHub Actions
+- **Managed Platform**: Azure Static Web Apps provides built-in CDN, SSL, and custom domains
+
+For deployment details, see [Azure Static Web Apps Guide](./docs/AZURE_STATIC_WEB_APPS_GUIDE.md).
 
 ## 🧩 Key Components
 
@@ -239,17 +241,8 @@ After successful deployment, you can find your application URL:
    - Click on your Static Web App resource
    - On the overview page, find the URL labeled as "URL" or "Default domain"
 
-### Alternative Deployment Option (Vercel)
-
-An alternative workflow for deploying to Vercel is also available if needed:
-
-1. Rename `.github/workflows/vercel-deploy.yml.sample` to `.github/workflows/deploy.yml`
-2. Set up the required Vercel secrets
-
-For details on Vercel deployment, see [docs/VERCEL_DEPLOYMENT_SETUP.md](docs/VERCEL_DEPLOYMENT_SETUP.md)
-
 ### Manual Deployment
 
-You can also deploy manually using the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) or [Azure Static Web Apps](https://azure.microsoft.com/en-us/services/app-service/static/).
+If needed, you can also deploy manually using [Azure Static Web Apps](https://azure.microsoft.com/en-us/services/app-service/static/).
 
 Check out the [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more options.

@@ -154,6 +154,8 @@ Pay close attention to the exact attribute names:
 - Use `default_host_name` (with underscores) not `default_hostname`
 - Terraform will often suggest the correct name in the error message
 
+
+
 ### Subscription ID Issues
 
 If you see an error like:
