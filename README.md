@@ -189,39 +189,33 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 
 ## 🚀 Deployment with GitHub Actions
 
-This project is configured for automated deployment using GitHub Actions. Two deployment options are available:
+This project is configured for automated deployment using GitHub Actions with Azure Static Web Apps.
 
-### Option 1: Vercel Deployment (Default)
+### Azure Static Web Apps Deployment
 
-The default workflow automatically:
+The GitHub Actions workflow automatically:
 
 1. Builds and tests the application on every push and pull request
-2. Deploys to Vercel when changes are pushed to the main branch
+2. Deploys to Azure Static Web Apps when changes are pushed to the main branch
 
-The workflow is defined in `.github/workflows/deploy.yml`.
-
-#### Required Vercel Secrets
-
-To enable automated deployment to Vercel, add these secrets to your GitHub repository:
-
-- `VERCEL_TOKEN`: Your Vercel API token
-- `VERCEL_ORG_ID`: Your Vercel organization ID
-- `VERCEL_PROJECT_ID`: Your Vercel project ID
-
-For detailed setup instructions, see [docs/VERCEL_DEPLOYMENT_SETUP.md](docs/VERCEL_DEPLOYMENT_SETUP.md)
-
-### Option 2: Azure Static Web Apps Deployment
-
-An alternative workflow for deploying to Azure Static Web Apps is also provided:
-
-1. Rename `.github/workflows/azure-deploy.yml.sample` to `.github/workflows/azure-deploy.yml`
-2. Set up the required Azure Static Web Apps token
+The workflow is defined in `.github/workflows/azure-deploy.yml`.
 
 #### Required Azure Secret
+
+To enable automated deployment to Azure Static Web Apps, add this secret to your GitHub repository:
 
 - `AZURE_STATIC_WEB_APPS_API_TOKEN`: Your Azure Static Web Apps deployment token
 
 For detailed setup instructions, see [docs/AZURE_DEPLOYMENT_SETUP.md](docs/AZURE_DEPLOYMENT_SETUP.md)
+
+### Alternative Deployment Option (Vercel)
+
+An alternative workflow for deploying to Vercel is also available if needed:
+
+1. Rename `.github/workflows/vercel-deploy.yml.sample` to `.github/workflows/deploy.yml`
+2. Set up the required Vercel secrets
+
+For details on Vercel deployment, see [docs/VERCEL_DEPLOYMENT_SETUP.md](docs/VERCEL_DEPLOYMENT_SETUP.md)
 
 ### Manual Deployment
 

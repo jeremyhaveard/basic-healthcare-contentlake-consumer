@@ -1,6 +1,11 @@
 {
   "routes": [
     {
+      "route": "/api/*",
+      "methods": ["GET", "POST", "PUT", "DELETE"],
+      "rewrite": "/api/index"
+    },
+    {
       "route": "/*",
       "serve": "/index.html",
       "statusCode": 200
@@ -8,7 +13,7 @@
   ],
   "navigationFallback": {
     "rewrite": "/index.html",
-    "exclude": ["/images/*.{png,jpg,gif}", "/css/*", "/js/*"]
+    "exclude": ["/images/*", "/_next/static/*", "/static/*", "/*.{js,css,json,png,jpg,gif}"]
   },
   "responseOverrides": {
     "400": {
