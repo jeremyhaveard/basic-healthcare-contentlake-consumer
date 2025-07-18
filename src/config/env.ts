@@ -5,10 +5,15 @@ const envSchema = z.object({
   // Application Configuration
   NEXT_PUBLIC_APP_NAME: z.string().default('Healthcare Document Center'),
   NEXT_PUBLIC_APP_VERSION: z.string().default('1.0.0'),
-  NEXT_PUBLIC_APP_ENV: z.enum(['development', 'staging', 'production']).default('development'),
+  NEXT_PUBLIC_APP_ENV: z
+    .enum(['development', 'staging', 'production'])
+    .default('development'),
 
   // API Configuration
-  NEXT_PUBLIC_API_BASE_URL: z.string().url().default('http://localhost:3000/api'),
+  NEXT_PUBLIC_API_BASE_URL: z
+    .string()
+    .url()
+    .default('http://localhost:3000/api'),
   API_SECRET_KEY: z.string().optional(),
 
   // Azure Configuration
@@ -63,7 +68,9 @@ const parseEnv = (): z.infer<typeof envSchema> => {
     return envSchema.parse(process.env);
   } catch (error) {
     if (error instanceof z.ZodError) {
-      const missingVars = error.errors.map((err: z.ZodIssue) => err.path.join('.')).join(', ');
+      const missingVars = error.errors
+        .map((err: z.ZodIssue) => err.path.join('.'))
+        .join(', ');
       throw new Error(`Invalid environment variables: ${missingVars}`);
     }
     throw error;

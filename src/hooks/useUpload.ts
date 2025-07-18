@@ -9,7 +9,11 @@ interface UseUploadResult {
   setActiveUploadTab: (method: UploadMethod) => void;
   isUploading: boolean;
   uploadProgress: number;
-  uploadDocument: (file: File, config: UploadConfig, method: UploadMethod) => Promise<void>;
+  uploadDocument: (
+    file: File,
+    config: UploadConfig,
+    method: UploadMethod
+  ) => Promise<void>;
 }
 
 export const useUpload = (): UseUploadResult => {
@@ -18,7 +22,11 @@ export const useUpload = (): UseUploadResult => {
   const [uploadProgress, setUploadProgress] = useState(0);
 
   const uploadDocument = useCallback(
-    async (file: File, config: UploadConfig, method: UploadMethod): Promise<void> => {
+    async (
+      file: File,
+      config: UploadConfig,
+      method: UploadMethod
+    ): Promise<void> => {
       setIsUploading(true);
       setUploadProgress(0);
 
@@ -26,15 +34,21 @@ export const useUpload = (): UseUploadResult => {
         // Simulate upload progress
         for (let i = 0; i <= 100; i += 10) {
           setUploadProgress(i);
-          await new Promise(resolve => setTimeout(resolve, 100));
+          await new Promise((resolve) => setTimeout(resolve, 100));
         }
 
         if (method === 'azure') {
           // TODO: Implement Azure Blob Storage upload
-          console.log('Uploading to Azure:', { file: file.name, config: config.azure });
+          console.log('Uploading to Azure:', {
+            file: file.name,
+            config: config.azure,
+          });
         } else {
           // TODO: Implement API upload
-          console.log('Uploading via API:', { file: file.name, config: config.api });
+          console.log('Uploading via API:', {
+            file: file.name,
+            config: config.api,
+          });
         }
       } catch (error) {
         console.error('Upload failed:', error);

@@ -43,7 +43,7 @@ export const ApiUpload: React.FC = () => {
         onClick={handleFileSelect}
         role="button"
         tabIndex={0}
-        onKeyDown={e => {
+        onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
             handleFileSelect();
@@ -51,8 +51,12 @@ export const ApiUpload: React.FC = () => {
         }}
       >
         <Upload className="mx-auto mb-3 h-10 w-10 text-green-600" />
-        <p className="text-md mb-1 font-medium text-gray-900">Drop files for API upload</p>
-        <p className="text-sm text-gray-600">Upload through REST API • Up to 50MB</p>
+        <p className="text-md mb-1 font-medium text-gray-900">
+          Drop files for API upload
+        </p>
+        <p className="text-sm text-gray-600">
+          Upload through REST API • Up to 50MB
+        </p>
         <input
           ref={fileInputRef}
           type="file"

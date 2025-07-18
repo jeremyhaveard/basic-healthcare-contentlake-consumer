@@ -18,14 +18,18 @@ const DOCUMENT_TYPE_OPTIONS = [
 export const DocumentMetadataForm: React.FC = () => {
   return (
     <div className="border-t pt-6">
-      <h3 className="text-md mb-4 font-medium text-gray-900">Document Information</h3>
+      <h3 className="text-md mb-4 font-medium text-gray-900">
+        Document Information
+      </h3>
       <div className="space-y-3">
         <Select label="Document Type" options={DOCUMENT_TYPE_OPTIONS} />
 
         <Input label="Patient ID" placeholder="Enter patient identifier" />
 
         <div>
-          <label className="mb-1 block text-sm font-medium text-gray-700">Description</label>
+          <label className="mb-1 block text-sm font-medium text-gray-700">
+            Description
+          </label>
           <textarea
             placeholder="Brief description of the document..."
             rows={2}

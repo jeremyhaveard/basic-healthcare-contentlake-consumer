@@ -14,7 +14,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: 'Healthcare Document Center',
-  description: 'A simple web application for searching and uploading healthcare documents',
+  description:
+    'A simple web application for searching and uploading healthcare documents',
   keywords: ['healthcare', 'documents', 'medical', 'HIPAA', 'secure'],
   authors: [{ name: 'Healthcare Team' }],
 };
@@ -32,7 +33,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>{children}</body>
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+      >
+        {children}
+      </body>
     </html>
   );
 }

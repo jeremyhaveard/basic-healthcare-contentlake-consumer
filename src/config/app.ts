@@ -7,7 +7,8 @@ export const APP_CONFIG = {
   // Application metadata
   name: 'Healthcare Document Center',
   version: '1.0.0',
-  description: 'A secure, HIPAA-compliant healthcare document management system',
+  description:
+    'A secure, HIPAA-compliant healthcare document management system',
 
   // File upload constraints
   upload: {
@@ -132,9 +133,19 @@ export const APP_CONFIG = {
 } as const;
 
 // Export individual configurations for easier importing
-export const { upload, search, ui, security, documentTypes, api, features, routes } = APP_CONFIG;
+export const {
+  upload,
+  search,
+  ui,
+  security,
+  documentTypes,
+  api,
+  features,
+  routes,
+} = APP_CONFIG;
 
 // Type exports
 export type DocumentTypeConfig =
   (typeof APP_CONFIG.documentTypes)[keyof typeof APP_CONFIG.documentTypes];
-export type AppRoute = (typeof APP_CONFIG.routes)[keyof typeof APP_CONFIG.routes];
+export type AppRoute =
+  (typeof APP_CONFIG.routes)[keyof typeof APP_CONFIG.routes];

@@ -10,7 +10,10 @@ interface UploadTabsProps {
   onTabChange: (tab: UploadMethod) => void;
 }
 
-export const UploadTabs: React.FC<UploadTabsProps> = ({ activeTab, onTabChange }) => {
+export const UploadTabs: React.FC<UploadTabsProps> = ({
+  activeTab,
+  onTabChange,
+}) => {
   return (
     <div className="mb-6 flex border-b">
       <button

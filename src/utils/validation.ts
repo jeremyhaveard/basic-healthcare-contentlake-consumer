@@ -48,29 +48,44 @@ export const searchFiltersSchema = z.object({
     'discharge-summary',
     'insurance-document',
   ]),
-  dateRange: z.enum(['all', 'last-7-days', 'last-30-days', 'last-90-days', 'custom']),
+  dateRange: z.enum([
+    'all',
+    'last-7-days',
+    'last-30-days',
+    'last-90-days',
+    'custom',
+  ]),
   customDateStart: z.date().optional(),
   customDateEnd: z.date().optional(),
   patientId: z.string().optional(),
-  status: z.array(z.enum(['uploaded', 'processing', 'completed', 'error'])).optional(),
+  status: z
+    .array(z.enum(['uploaded', 'processing', 'completed', 'error']))
+    .optional(),
 });
 
 /**
  * Patient ID validation
  */
-export function validatePatientId(patientId: string): { isValid: boolean; error?: string } {
+export function validatePatientId(patientId: string): {
+  isValid: boolean;
+  error?: string;
+} {
   if (!patientId || patientId.trim() === '') {
     return { isValid: false, error: 'Patient ID is required' };
   }
 
   if (patientId.length < 3 || patientId.length > 20) {
-    return { isValid: false, error: 'Patient ID must be between 3 and 20 characters' };
+    return {
+      isValid: false,
+      error: 'Patient ID must be between 3 and 20 characters',
+    };
   }
 
   if (!/^[A-Z0-9-]+$/.test(patientId)) {
     return {
       isValid: false,
-      error: 'Patient ID can only contain uppercase letters, numbers, and hyphens',
+      error:
+        'Patient ID can only contain uppercase letters, numbers, and hyphens',
     };
   }
 
@@ -142,14 +157,20 @@ export function validateMultipleFiles(files: FileList | File[]): {
   }
 
   if (fileArray.length > APP_CONFIG.upload.maxFilesPerUpload) {
-    errors.push(`Too many files. Maximum allowed: ${APP_CONFIG.upload.maxFilesPerUpload}`);
+    errors.push(
+      `Too many files. Maximum allowed: ${APP_CONFIG.upload.maxFilesPerUpload}`
+    );
   }
 
   // Check for duplicate names
-  const fileNames = fileArray.map(f => f.name.toLowerCase());
-  const duplicates = fileNames.filter((name, index) => fileNames.indexOf(name) !== index);
+  const fileNames = fileArray.map((f) => f.name.toLowerCase());
+  const duplicates = fileNames.filter(
+    (name, index) => fileNames.indexOf(name) !== index
+  );
   if (duplicates.length > 0) {
-    errors.push(`Duplicate file names found: ${[...new Set(duplicates)].join(', ')}`);
+    errors.push(
+      `Duplicate file names found: ${[...new Set(duplicates)].join(', ')}`
+    );
   }
 
   // Validate each file
@@ -179,7 +200,10 @@ export function validateMultipleFiles(files: FileList | File[]): {
 /**
  * Email validation
  */
-export function validateEmail(email: string): { isValid: boolean; error?: string } {
+export function validateEmail(email: string): {
+  isValid: boolean;
+  error?: string;
+} {
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   if (!email || email.trim() === '') {
@@ -196,7 +220,10 @@ export function validateEmail(email: string): { isValid: boolean; error?: string
 /**
  * Search query validation
  */
-export function validateSearchQuery(query: string): { isValid: boolean; error?: string } {
+export function validateSearchQuery(query: string): {
+  isValid: boolean;
+  error?: string;
+} {
   if (query.length > 0 && query.length < APP_CONFIG.search.minQueryLength) {
     return {
       isValid: false,
@@ -205,7 +232,10 @@ export function validateSearchQuery(query: string): { isValid: boolean; error?: 
   }
 
   if (query.length > 100) {
-    return { isValid: false, error: 'Search query too long (max 100 characters)' };
+    return {
+      isValid: false,
+      error: 'Search query too long (max 100 characters)',
+    };
   }
 
   return { isValid: true };

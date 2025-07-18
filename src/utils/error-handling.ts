@@ -8,7 +8,11 @@ export class AppErrorBase extends Error {
   public readonly timestamp: string;
   public readonly details: Record<string, unknown> | undefined;
 
-  constructor(message: string, code: string, details?: Record<string, unknown>) {
+  constructor(
+    message: string,
+    code: string,
+    details?: Record<string, unknown>
+  ) {
     super(message);
     this.name = this.constructor.name;
     this.code = code;
@@ -39,13 +43,19 @@ export class NetworkError extends AppErrorBase {
 }
 
 export class AuthenticationError extends AppErrorBase {
-  constructor(message: string = 'Authentication failed', details?: Record<string, unknown>) {
+  constructor(
+    message: string = 'Authentication failed',
+    details?: Record<string, unknown>
+  ) {
     super(message, 'AUTHENTICATION_ERROR', details);
   }
 }
 
 export class AuthorizationError extends AppErrorBase {
-  constructor(message: string = 'Access denied', details?: Record<string, unknown>) {
+  constructor(
+    message: string = 'Access denied',
+    details?: Record<string, unknown>
+  ) {
     super(message, 'AUTHORIZATION_ERROR', details);
   }
 }
@@ -59,7 +69,11 @@ export class FileUploadError extends AppErrorBase {
 export class APIError extends AppErrorBase {
   public readonly status: number | undefined;
 
-  constructor(message: string, status?: number, details?: Record<string, unknown>) {
+  constructor(
+    message: string,
+    status?: number,
+    details?: Record<string, unknown>
+  ) {
     super(message, 'API_ERROR', details);
     this.status = status;
   }
@@ -120,7 +134,8 @@ export class ErrorHandler {
 
     const userMessages: Record<string, string> = {
       VALIDATION_ERROR: 'Please check your input and try again.',
-      NETWORK_ERROR: 'Network error. Please check your connection and try again.',
+      NETWORK_ERROR:
+        'Network error. Please check your connection and try again.',
       AUTHENTICATION_ERROR: 'Please log in to continue.',
       AUTHORIZATION_ERROR: 'You do not have permission to perform this action.',
       FILE_UPLOAD_ERROR: 'File upload failed. Please try again.',
@@ -136,7 +151,8 @@ export class ErrorHandler {
    */
   static shouldRetry(error: unknown): boolean {
     if (error instanceof NetworkError) return true;
-    if (error instanceof APIError && error.status && error.status >= 500) return true;
+    if (error instanceof APIError && error.status && error.status >= 500)
+      return true;
     return false;
   }
 }
@@ -144,10 +160,9 @@ export class ErrorHandler {
 /**
  * Async error boundary for handling promises
  */
-export function withErrorHandling<T extends (...args: never[]) => Promise<unknown>>(
-  fn: T,
-  context?: Record<string, unknown>
-): T {
+export function withErrorHandling<
+  T extends (...args: never[]) => Promise<unknown>,
+>(fn: T, context?: Record<string, unknown>): T {
   return (async (...args: Parameters<T>) => {
     try {
       return await fn(...args);
@@ -190,7 +205,7 @@ export async function withRetry<T>(
         throw error;
       }
 
-      await new Promise(resolve => setTimeout(resolve, delay));
+      await new Promise((resolve) => setTimeout(resolve, delay));
       delay = Math.min(delay * backoffFactor, maxDelay);
       attempt++;
     }
@@ -237,7 +252,9 @@ export class CircuitBreaker<T extends (...args: never[]) => Promise<unknown>> {
 
   private shouldAttemptReset(): boolean {
     const { resetTimeout = 60000 } = this.options;
-    return this.lastFailureTime ? Date.now() - this.lastFailureTime >= resetTimeout : false;
+    return this.lastFailureTime
+      ? Date.now() - this.lastFailureTime >= resetTimeout
+      : false;
   }
 
   private onSuccess(): void {

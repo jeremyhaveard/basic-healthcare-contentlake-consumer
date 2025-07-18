@@ -32,7 +32,7 @@ variable "environment" {
   default     = "shared"
 
   validation {
-    condition     = contains(["dev", "staging", "prod", "shared"], var.location)
+    condition     = contains(["dev", "staging", "prod", "shared"], var.environment)
     error_message = "Environment must be one of: dev, staging, prod, shared."
   }
 }

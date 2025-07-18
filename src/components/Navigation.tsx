@@ -16,16 +16,21 @@ export default function Navigation({ className = '' }: NavigationProps) {
   ];
 
   return (
-    <nav className={`border-b bg-white shadow-sm ${className}`} role="navigation">
+    <nav
+      className={`border-b bg-white shadow-sm ${className}`}
+      role="navigation"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 justify-between">
           <div className="flex">
             <div className="flex flex-shrink-0 items-center">
-              <h1 className="text-xl font-bold text-gray-900">Healthcare Document Center</h1>
+              <h1 className="text-xl font-bold text-gray-900">
+                Healthcare Document Center
+              </h1>
             </div>
           </div>
           <div className="flex space-x-8">
-            {navItems.map(item => (
+            {navItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}

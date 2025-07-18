@@ -32,7 +32,9 @@ export const AzureUpload: React.FC = () => {
     <div className="mb-8">
       <div className="mb-4 flex items-center">
         <div className="mr-2 h-4 w-4 rounded-full bg-blue-600"></div>
-        <h3 className="text-lg font-medium text-gray-900">Direct Azure Blob Storage</h3>
+        <h3 className="text-lg font-medium text-gray-900">
+          Direct Azure Blob Storage
+        </h3>
       </div>
 
       {/* Azure Upload Area */}
@@ -43,7 +45,7 @@ export const AzureUpload: React.FC = () => {
         onClick={handleFileSelect}
         role="button"
         tabIndex={0}
-        onKeyDown={e => {
+        onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
             handleFileSelect();
@@ -51,8 +53,12 @@ export const AzureUpload: React.FC = () => {
         }}
       >
         <Upload className="mx-auto mb-3 h-10 w-10 text-blue-600" />
-        <p className="text-md mb-1 font-medium text-gray-900">Drop files for Azure Blob Storage</p>
-        <p className="text-sm text-gray-600">Direct upload to Azure container • Up to 100MB</p>
+        <p className="text-md mb-1 font-medium text-gray-900">
+          Drop files for Azure Blob Storage
+        </p>
+        <p className="text-sm text-gray-600">
+          Direct upload to Azure container • Up to 100MB
+        </p>
         <input
           ref={fileInputRef}
           type="file"
@@ -65,7 +71,11 @@ export const AzureUpload: React.FC = () => {
 
       {/* Azure Configuration */}
       <div className="mb-4 grid grid-cols-2 gap-3">
-        <Input label="Storage Account" placeholder="storageaccount" className="text-sm" />
+        <Input
+          label="Storage Account"
+          placeholder="storageaccount"
+          className="text-sm"
+        />
         <Input label="Container" placeholder="documents" className="text-sm" />
       </div>
 

@@ -24,7 +24,10 @@ export function formatFileSize(bytes: number): string {
 /**
  * Formats date to localized string
  */
-export function formatDate(date: Date | string, options?: Intl.DateTimeFormatOptions): string {
+export function formatDate(
+  date: Date | string,
+  options?: Intl.DateTimeFormatOptions
+): string {
   const dateObj = typeof date === 'string' ? new Date(date) : date;
 
   const defaultOptions: Intl.DateTimeFormatOptions = {
@@ -35,7 +38,10 @@ export function formatDate(date: Date | string, options?: Intl.DateTimeFormatOpt
     minute: '2-digit',
   };
 
-  return new Intl.DateTimeFormat('en-US', { ...defaultOptions, ...options }).format(dateObj);
+  return new Intl.DateTimeFormat('en-US', {
+    ...defaultOptions,
+    ...options,
+  }).format(dateObj);
 }
 
 /**
@@ -105,7 +111,8 @@ export function throttle<T extends (...args: Parameters<T>) => ReturnType<T>>(
  * Generates a random ID
  */
 export function generateId(prefix = '', length = 8): string {
-  const chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  const chars =
+    'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
   let result = '';
 
   for (let i = 0; i < length; i++) {
@@ -129,7 +136,9 @@ export function safeJsonParse<T>(json: string, fallback: T): T {
 /**
  * Removes undefined values from an object
  */
-export function removeUndefined<T extends Record<string, unknown>>(obj: T): Partial<T> {
+export function removeUndefined<T extends Record<string, unknown>>(
+  obj: T
+): Partial<T> {
   return Object.fromEntries(
     Object.entries(obj).filter(([, value]) => value !== undefined)
   ) as Partial<T>;

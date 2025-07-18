@@ -24,7 +24,7 @@ export const useSearch = (): UseSearchResult => {
   const [hasSearched, setHasSearched] = useState(false);
 
   const updateFilters = useCallback((newFilters: Partial<SearchFilters>) => {
-    setFilters(prev => ({ ...prev, ...newFilters }));
+    setFilters((prev) => ({ ...prev, ...newFilters }));
   }, []);
 
   const performSearch = useCallback(async (): Promise<void> => {
@@ -35,7 +35,7 @@ export const useSearch = (): UseSearchResult => {
 
     try {
       // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      await new Promise((resolve) => setTimeout(resolve, 1000));
 
       // Mock search results - replace with actual API call
       const mockResults: Document[] = [
@@ -92,13 +92,14 @@ export const useSearch = (): UseSearchResult => {
       ];
 
       // Filter results based on search criteria
-      const filteredResults = mockResults.filter(doc => {
+      const filteredResults = mockResults.filter((doc) => {
         const matchesQuery =
           doc.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
           doc.description?.toLowerCase().includes(searchQuery.toLowerCase()) ||
           doc.patientId.toLowerCase().includes(searchQuery.toLowerCase());
 
-        const matchesType = filters.documentType === 'all' || doc.type === filters.documentType;
+        const matchesType =
+          filters.documentType === 'all' || doc.type === filters.documentType;
 
         // Add date filtering logic here
         const matchesDate = true; // Simplified for now
