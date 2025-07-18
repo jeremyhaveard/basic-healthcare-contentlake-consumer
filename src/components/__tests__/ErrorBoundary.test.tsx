@@ -38,21 +38,14 @@ describe('ErrorBoundary Component', () => {
     );
 
     expect(screen.getByText('Something went wrong')).toBeInTheDocument();
-    expect(
-      screen.getByText(/an unexpected error occurred/i)
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole('button', { name: /try again/i })
-    ).toBeInTheDocument();
+    expect(screen.getByText(/an unexpected error occurred/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /try again/i })).toBeInTheDocument();
   });
 
   it('should display custom error message when provided', () => {
-    const CustomFallback = ({
-      error,
-    }: {
-      error: Error | undefined;
-      reset: () => void;
-    }) => <div>Custom error: {error?.message}</div>;
+    const CustomFallback = ({ error }: { error: Error | undefined; reset: () => void }) => (
+      <div>Custom error: {error?.message}</div>
+    );
 
     render(
       <ErrorBoundary fallback={CustomFallback}>

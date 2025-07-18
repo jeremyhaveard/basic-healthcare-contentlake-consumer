@@ -8,9 +8,7 @@ describe('Environment Configuration', () => {
   it('should validate environment schema', () => {
     const envSchema = z.object({
       NEXT_PUBLIC_APP_NAME: z.string().default('Healthcare Document Center'),
-      NEXT_PUBLIC_APP_ENV: z
-        .enum(['development', 'staging', 'production'])
-        .default('development'),
+      NEXT_PUBLIC_APP_ENV: z.enum(['development', 'staging', 'production']).default('development'),
     });
 
     const result = envSchema.parse({
@@ -37,7 +35,7 @@ describe('Environment Configuration', () => {
   it('should handle different environment types', () => {
     const environments = ['development', 'staging', 'production'] as const;
 
-    environments.forEach((env) => {
+    environments.forEach(env => {
       const envSchema = z.object({
         NEXT_PUBLIC_APP_ENV: z.enum(['development', 'staging', 'production']),
       });

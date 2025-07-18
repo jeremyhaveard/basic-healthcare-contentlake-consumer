@@ -26,10 +26,7 @@ export class HealthcareApiService {
     this.apiKey = healthcareApiConfig.apiKey;
   }
 
-  private async makeRequest<T>(
-    endpoint: string,
-    options: RequestInit = {}
-  ): Promise<T> {
+  private async makeRequest<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
     const url = `${this.baseUrl}${endpoint}`;
 
     const headers: HeadersInit = {
@@ -40,8 +37,7 @@ export class HealthcareApiService {
     // Add API key if available
     if (this.apiKey) {
       // Use API Management subscription key header
-      (headers as Record<string, string>)['Ocp-Apim-Subscription-Key'] =
-        this.apiKey;
+      (headers as Record<string, string>)['Ocp-Apim-Subscription-Key'] = this.apiKey;
     }
 
     try {
@@ -91,18 +87,15 @@ export class HealthcareApiService {
     // Add metadata as form fields if provided
     if (metadata.type) formData.append('type', metadata.type);
     if (metadata.patientId) formData.append('patientId', metadata.patientId);
-    if (metadata.description)
-      formData.append('description', metadata.description);
+    if (metadata.description) formData.append('description', metadata.description);
     if (metadata.tags) formData.append('tags', JSON.stringify(metadata.tags));
-    if (metadata.metadata)
-      formData.append('metadata', JSON.stringify(metadata.metadata));
+    if (metadata.metadata) formData.append('metadata', JSON.stringify(metadata.metadata));
 
     const headers: HeadersInit = {};
 
     // Add API Management subscription key
     if (this.apiKey) {
-      (headers as Record<string, string>)['Ocp-Apim-Subscription-Key'] =
-        this.apiKey;
+      (headers as Record<string, string>)['Ocp-Apim-Subscription-Key'] = this.apiKey;
     }
 
     try {
@@ -123,30 +116,23 @@ export class HealthcareApiService {
               'Upload endpoint not found. The backend API may not be properly deployed or configured.';
             break;
           case 401:
-            errorMessage =
-              'Authentication failed. Please check your API subscription key.';
+            errorMessage = 'Authentication failed. Please check your API subscription key.';
             break;
           case 403:
-            errorMessage =
-              'Access forbidden. You may not have permission to upload files.';
+            errorMessage = 'Access forbidden. You may not have permission to upload files.';
             break;
           case 413:
-            errorMessage =
-              'File too large. Please ensure your file is under the size limit.';
+            errorMessage = 'File too large. Please ensure your file is under the size limit.';
             break;
           case 415:
-            errorMessage =
-              'Unsupported file type. Please upload a supported file format.';
+            errorMessage = 'Unsupported file type. Please upload a supported file format.';
             break;
           case 500:
-            errorMessage =
-              'Server error. The backend service may be experiencing issues.';
+            errorMessage = 'Server error. The backend service may be experiencing issues.';
             break;
         }
 
-        const errorText = await response
-          .text()
-          .catch(() => 'No error details available');
+        const errorText = await response.text().catch(() => 'No error details available');
         throw new HealthcareApiError(errorMessage, response.status, errorText);
       }
 
@@ -258,10 +244,7 @@ export class HealthcareApiService {
           };
         }
 
-        if (
-          error.message.includes('Failed to fetch') ||
-          error.message.includes('NetworkError')
-        ) {
+        if (error.message.includes('Failed to fetch') || error.message.includes('NetworkError')) {
           return {
             status: 'error',
             message:

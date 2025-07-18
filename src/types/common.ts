@@ -152,13 +152,7 @@ export type AsyncEventHandler<T = Event> = (event: T) => Promise<void>;
 /**
  * Theme color variants
  */
-export type ColorVariant =
-  | 'primary'
-  | 'secondary'
-  | 'success'
-  | 'warning'
-  | 'error'
-  | 'info';
+export type ColorVariant = 'primary' | 'secondary' | 'success' | 'warning' | 'error' | 'info';
 
 /**
  * Size variants

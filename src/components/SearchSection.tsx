@@ -24,14 +24,8 @@ const DATE_RANGE_OPTIONS = [
 ];
 
 export const SearchSection: React.FC = () => {
-  const {
-    searchQuery,
-    setSearchQuery,
-    filters,
-    updateFilters,
-    isSearching,
-    performSearch,
-  } = useSearch();
+  const { searchQuery, setSearchQuery, filters, updateFilters, isSearching, performSearch } =
+    useSearch();
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -48,9 +42,7 @@ export const SearchSection: React.FC = () => {
     <div className="rounded-lg border bg-white p-6 shadow-sm">
       <div className="mb-6 flex items-center">
         <Search className="mr-3 h-6 w-6 text-blue-600" />
-        <h2 className="text-xl font-semibold text-gray-900">
-          Search Documents
-        </h2>
+        <h2 className="text-xl font-semibold text-gray-900">Search Documents</h2>
       </div>
 
       <form onSubmit={handleSearch} className="space-y-6">
@@ -60,7 +52,7 @@ export const SearchSection: React.FC = () => {
           <input
             type="text"
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            onChange={e => setSearchQuery(e.target.value)}
             onKeyPress={handleKeyPress}
             placeholder="Search by patient name, document type, or keywords..."
             className="w-full rounded-lg border border-gray-300 py-3 pr-4 pl-10 focus:border-transparent focus:ring-2 focus:ring-blue-500"
@@ -73,7 +65,7 @@ export const SearchSection: React.FC = () => {
             label="Document Type"
             options={DOCUMENT_TYPE_OPTIONS}
             value={filters.documentType}
-            onChange={(e) =>
+            onChange={e =>
               updateFilters({
                 documentType: e.target.value as
                   | 'all'
@@ -88,7 +80,7 @@ export const SearchSection: React.FC = () => {
             label="Date Range"
             options={DATE_RANGE_OPTIONS}
             value={filters.dateRange}
-            onChange={(e) =>
+            onChange={e =>
               updateFilters({
                 dateRange: e.target.value as
                   | 'all'
@@ -101,20 +93,14 @@ export const SearchSection: React.FC = () => {
           />
         </div>
 
-        <Button
-          type="submit"
-          className="w-full"
-          disabled={isSearching || !searchQuery.trim()}
-        >
+        <Button type="submit" className="w-full" disabled={isSearching || !searchQuery.trim()}>
           {isSearching ? 'Searching...' : 'Search Documents'}
         </Button>
       </form>
 
       {/* Recent Searches */}
       <div className="mt-6">
-        <h3 className="mb-3 text-sm font-medium text-gray-700">
-          Recent Searches
-        </h3>
+        <h3 className="mb-3 text-sm font-medium text-gray-700">Recent Searches</h3>
         <div className="space-y-2">
           <button
             type="button"

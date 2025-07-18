@@ -17,14 +17,7 @@ export const DOCUMENT_TYPE_LABELS = {
   [DOCUMENT_TYPES.INSURANCE_DOCUMENT]: 'Insurance Document',
 } as const;
 
-export const ACCEPTED_FILE_TYPES = [
-  '.pdf',
-  '.docx',
-  '.jpg',
-  '.jpeg',
-  '.png',
-  '.dcm',
-] as const;
+export const ACCEPTED_FILE_TYPES = ['.pdf', '.docx', '.jpg', '.jpeg', '.png', '.dcm'] as const;
 
 export const MAX_FILE_SIZE = {
   AZURE: 100 * 1024 * 1024, // 100MB

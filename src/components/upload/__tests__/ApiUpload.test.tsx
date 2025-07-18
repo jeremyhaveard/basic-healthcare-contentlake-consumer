@@ -41,20 +41,14 @@ describe('ApiUpload Component', () => {
     expect(screen.getByText('Patient ID *')).toBeInTheDocument();
     expect(screen.getByText('Document Type')).toBeInTheDocument();
     expect(screen.getByText('Description (Optional)')).toBeInTheDocument();
-    expect(
-      screen.getByText('Drop files here or click to select')
-    ).toBeInTheDocument();
+    expect(screen.getByText('Drop files here or click to select')).toBeInTheDocument();
   });
 
   it('should display API configuration info', () => {
     render(<ApiUpload />);
 
-    expect(
-      screen.getByText('https://test-api.example.com')
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText('API Management Subscription Key')
-    ).toBeInTheDocument();
+    expect(screen.getByText('https://test-api.example.com')).toBeInTheDocument();
+    expect(screen.getByText('API Management Subscription Key')).toBeInTheDocument();
     expect(screen.getByText('Test Connection')).toBeInTheDocument();
   });
 
@@ -70,9 +64,7 @@ describe('ApiUpload Component', () => {
   it('should handle description input', () => {
     render(<ApiUpload />);
 
-    const descriptionInput = screen.getByPlaceholderText(
-      'Enter document description'
-    );
+    const descriptionInput = screen.getByPlaceholderText('Enter document description');
     fireEvent.change(descriptionInput, {
       target: { value: 'Test description' },
     });

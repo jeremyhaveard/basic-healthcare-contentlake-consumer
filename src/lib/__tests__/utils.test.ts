@@ -35,12 +35,7 @@ describe('Utils', () => {
     });
 
     it('should handle complex combinations', () => {
-      const result = cn(
-        'base',
-        { active: true, hidden: false },
-        ['extra', 'classes'],
-        'final'
-      );
+      const result = cn('base', { active: true, hidden: false }, ['extra', 'classes'], 'final');
       expect(result).toContain('base');
       expect(result).toContain('active');
       expect(result).toContain('extra');

@@ -40,28 +40,16 @@ describe('Document Types Constants', () => {
 
   describe('DOCUMENT_TYPE_LABELS', () => {
     it('should have readable labels for all document types', () => {
-      expect(DOCUMENT_TYPE_LABELS[DOCUMENT_TYPES.LAB_REPORT]).toBe(
-        'Lab Report'
-      );
-      expect(DOCUMENT_TYPE_LABELS[DOCUMENT_TYPES.MEDICAL_IMAGE]).toBe(
-        'Medical Image'
-      );
-      expect(DOCUMENT_TYPE_LABELS[DOCUMENT_TYPES.PATIENT_RECORD]).toBe(
-        'Patient Record'
-      );
-      expect(DOCUMENT_TYPE_LABELS[DOCUMENT_TYPES.PRESCRIPTION]).toBe(
-        'Prescription'
-      );
-      expect(DOCUMENT_TYPE_LABELS[DOCUMENT_TYPES.DISCHARGE_SUMMARY]).toBe(
-        'Discharge Summary'
-      );
-      expect(DOCUMENT_TYPE_LABELS[DOCUMENT_TYPES.INSURANCE_DOCUMENT]).toBe(
-        'Insurance Document'
-      );
+      expect(DOCUMENT_TYPE_LABELS[DOCUMENT_TYPES.LAB_REPORT]).toBe('Lab Report');
+      expect(DOCUMENT_TYPE_LABELS[DOCUMENT_TYPES.MEDICAL_IMAGE]).toBe('Medical Image');
+      expect(DOCUMENT_TYPE_LABELS[DOCUMENT_TYPES.PATIENT_RECORD]).toBe('Patient Record');
+      expect(DOCUMENT_TYPE_LABELS[DOCUMENT_TYPES.PRESCRIPTION]).toBe('Prescription');
+      expect(DOCUMENT_TYPE_LABELS[DOCUMENT_TYPES.DISCHARGE_SUMMARY]).toBe('Discharge Summary');
+      expect(DOCUMENT_TYPE_LABELS[DOCUMENT_TYPES.INSURANCE_DOCUMENT]).toBe('Insurance Document');
     });
 
     it('should have all document types represented in labels', () => {
-      Object.values(DOCUMENT_TYPES).forEach((docType) => {
+      Object.values(DOCUMENT_TYPES).forEach(docType => {
         expect(DOCUMENT_TYPE_LABELS).toHaveProperty(docType);
       });
     });
@@ -103,21 +91,21 @@ describe('Document Types Constants', () => {
 
   describe('Constants integrity', () => {
     it('should have all document types as strings', () => {
-      Object.values(DOCUMENT_TYPES).forEach((value) => {
+      Object.values(DOCUMENT_TYPES).forEach(value => {
         expect(typeof value).toBe('string');
         expect(value.length).toBeGreaterThan(0);
       });
     });
 
     it('should have all labels as non-empty strings', () => {
-      Object.values(DOCUMENT_TYPE_LABELS).forEach((label) => {
+      Object.values(DOCUMENT_TYPE_LABELS).forEach(label => {
         expect(typeof label).toBe('string');
         expect(label.length).toBeGreaterThan(0);
       });
     });
 
     it('should have all file types starting with dot', () => {
-      ACCEPTED_FILE_TYPES.forEach((fileType) => {
+      ACCEPTED_FILE_TYPES.forEach(fileType => {
         expect(typeof fileType).toBe('string');
         expect(fileType.startsWith('.')).toBe(true);
       });
@@ -129,7 +117,7 @@ describe('Document Types Constants', () => {
 
       expect(typeKeys.length).toBe(labelKeys.length);
 
-      Object.values(DOCUMENT_TYPES).forEach((docType) => {
+      Object.values(DOCUMENT_TYPES).forEach(docType => {
         expect(DOCUMENT_TYPE_LABELS).toHaveProperty(docType);
       });
     });

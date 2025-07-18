@@ -51,9 +51,7 @@ describe('Layout Components', () => {
     // Check if content is rendered
     expect(screen.getByText('Healthcare Document Center')).toBeInTheDocument();
     expect(screen.getByText('Test Content')).toBeInTheDocument();
-    expect(
-      screen.getByText('© 2024 Healthcare Document Center')
-    ).toBeInTheDocument();
+    expect(screen.getByText('© 2024 Healthcare Document Center')).toBeInTheDocument();
   });
 
   it('should support responsive design classes', () => {
