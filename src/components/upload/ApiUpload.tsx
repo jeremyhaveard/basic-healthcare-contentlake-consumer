@@ -264,13 +264,13 @@ export const ApiUpload: React.FC = () => {
     try {
       const result = await healthcareApi.testConnection();
       const isConnected = result.status !== 'error';
-      
+
       setConnectionStatus({
         isConnected,
         message: result.message,
         timestamp: new Date().toLocaleTimeString(),
       });
-      
+
       setUploadStatus({
         status: isConnected ? 'success' : 'error',
         message: result.message,
@@ -280,20 +280,22 @@ export const ApiUpload: React.FC = () => {
         timestamp: new Date(),
       });
     } catch (error) {
-      const errorMessage = error instanceof HealthcareApiError 
-        ? error.message 
-        : `Connection test failed: ${error instanceof Error ? error.message : 'Unknown error'}`;
-      
+      const errorMessage =
+        error instanceof HealthcareApiError
+          ? error.message
+          : `Connection test failed: ${error instanceof Error ? error.message : 'Unknown error'}`;
+
       setConnectionStatus({
         isConnected: false,
         message: errorMessage,
         timestamp: new Date().toLocaleTimeString(),
       });
-      
+
       setUploadStatus({
         status: 'error',
         message: errorMessage,
-        details: 'Check if the API Management service is running and properly configured',
+        details:
+          'Check if the API Management service is running and properly configured',
         timestamp: new Date(),
       });
     } finally {
@@ -332,30 +334,38 @@ export const ApiUpload: React.FC = () => {
               variant="outline"
               size="sm"
               onClick={testConnection}
-              disabled={isTestingConnection || uploadStatus.status === 'uploading'}
+              disabled={
+                isTestingConnection || uploadStatus.status === 'uploading'
+              }
             >
-              {isTestingConnection
-                ? 'Testing...'
-                : 'Test Connection'}
+              {isTestingConnection ? 'Testing...' : 'Test Connection'}
             </Button>
-            
+
             {/* Connection Status */}
             {connectionStatus && (
-              <div className={`mt-3 p-3 rounded-md border ${
-                connectionStatus.isConnected 
-                  ? 'border-green-200 bg-green-50' 
-                  : 'border-red-200 bg-red-50'
-              }`}>
+              <div
+                className={`mt-3 rounded-md border p-3 ${
+                  connectionStatus.isConnected
+                    ? 'border-green-200 bg-green-50'
+                    : 'border-red-200 bg-red-50'
+                }`}
+              >
                 <div className="flex items-center">
                   {connectionStatus.isConnected ? (
-                    <CheckCircle className="h-4 w-4 text-green-500 mr-2" />
+                    <CheckCircle className="mr-2 h-4 w-4 text-green-500" />
                   ) : (
-                    <AlertCircle className="h-4 w-4 text-red-500 mr-2" />
+                    <AlertCircle className="mr-2 h-4 w-4 text-red-500" />
                   )}
-                  <span className={`text-sm font-medium ${
-                    connectionStatus.isConnected ? 'text-green-800' : 'text-red-800'
-                  }`}>
-                    {connectionStatus.isConnected ? 'Connected' : 'Connection Failed'}
+                  <span
+                    className={`text-sm font-medium ${
+                      connectionStatus.isConnected
+                        ? 'text-green-800'
+                        : 'text-red-800'
+                    }`}
+                  >
+                    {connectionStatus.isConnected
+                      ? 'Connected'
+                      : 'Connection Failed'}
                   </span>
                   {connectionStatus.timestamp && (
                     <span className="ml-2 text-xs text-gray-500">
@@ -363,9 +373,13 @@ export const ApiUpload: React.FC = () => {
                     </span>
                   )}
                 </div>
-                <p className={`mt-1 text-sm ${
-                  connectionStatus.isConnected ? 'text-green-700' : 'text-red-700'
-                }`}>
+                <p
+                  className={`mt-1 text-sm ${
+                    connectionStatus.isConnected
+                      ? 'text-green-700'
+                      : 'text-red-700'
+                  }`}
+                >
                   {connectionStatus.message}
                 </p>
               </div>
