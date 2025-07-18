@@ -14,7 +14,12 @@ const envSchema = z.object({
     .string()
     .url()
     .default('http://localhost:3000/api'),
+  NEXT_PUBLIC_HEALTHCARE_API_URL: z
+    .string()
+    .url()
+    .default('https://healthcare-api-b98af810.azurewebsites.net'),
   API_SECRET_KEY: z.string().optional(),
+  HEALTHCARE_API_KEY: z.string().optional(),
 
   // Azure Configuration
   NEXT_PUBLIC_AZURE_STORAGE_ACCOUNT: z.string().optional(),
@@ -80,10 +85,21 @@ const parseEnv = (): z.infer<typeof envSchema> => {
 // Export validated environment configuration
 export const env = parseEnv();
 
-// Type-safe environment configuration
-export type Environment = z.infer<typeof envSchema>;
+// Convenience exports for common configurations
+export const healthcareApiConfig = {
+  baseUrl: env.NEXT_PUBLIC_HEALTHCARE_API_URL,
+  apiKey: env.HEALTHCARE_API_KEY,
+  endpoints: {
+    upload: '/api/documents/upload',
+    status: '/api/documents/status',
+    download: '/api/documents/download',
+  },
+};
 
-// Runtime environment check
+// Runtime environment checks
 export const isProduction = env.NEXT_PUBLIC_APP_ENV === 'production';
 export const isDevelopment = env.NEXT_PUBLIC_APP_ENV === 'development';
 export const isStaging = env.NEXT_PUBLIC_APP_ENV === 'staging';
+
+// Type-safe environment configuration
+export type Environment = z.infer<typeof envSchema>;

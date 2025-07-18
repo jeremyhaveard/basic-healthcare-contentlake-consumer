@@ -112,6 +112,34 @@ export interface DocumentUploadRequest {
 }
 
 /**
+ * Document upload response
+ */
+export interface DocumentUploadResponse {
+  success: boolean;
+  documentId: string;
+  message: string;
+  uploadUrl?: string;
+  status: DocumentStatus;
+  metadata?: {
+    size: number;
+    mimeType: string;
+    checksum?: string;
+  };
+}
+
+/**
+ * Document status response
+ */
+export interface DocumentStatusResponse {
+  documentId: string;
+  status: DocumentStatus;
+  progress?: number;
+  message?: string;
+  downloadUrl?: string;
+  lastUpdated: string;
+}
+
+/**
  * Document search request
  */
 export interface DocumentSearchRequest {
