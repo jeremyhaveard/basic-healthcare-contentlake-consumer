@@ -17,7 +17,7 @@ const envSchema = z.object({
   NEXT_PUBLIC_HEALTHCARE_API_URL: z
     .string()
     .url()
-    .default('https://healthcare-api-b98af810.azurewebsites.net'),
+    .default('https://healthcare-api-b98af810.azure-api.net/files'),
   API_SECRET_KEY: z.string().optional(),
   HEALTHCARE_API_KEY: z.string().optional(),
 

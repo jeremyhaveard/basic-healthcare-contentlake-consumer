@@ -39,11 +39,8 @@ export class HealthcareApiService {
 
     // Add API key if available
     if (this.apiKey) {
-      (headers as Record<string, string>)['Authorization'] =
-        `Bearer ${this.apiKey}`;
-      // Alternative header formats your API might use:
-      // (headers as Record<string, string>)['X-API-Key'] = this.apiKey;
-      // (headers as Record<string, string>)['Ocp-Apim-Subscription-Key'] = this.apiKey;
+      // Use API Management subscription key header
+      (headers as Record<string, string>)['Ocp-Apim-Subscription-Key'] = this.apiKey;
     }
 
     try {
@@ -88,8 +85,9 @@ export class HealthcareApiService {
   ): Promise<DocumentUploadResponse> {
     const formData = new FormData();
     formData.append('file', file);
+    formData.append('fileName', file.name);
 
-    // Add metadata as form fields
+    // Add metadata as form fields if provided
     if (metadata.type) formData.append('type', metadata.type);
     if (metadata.patientId) formData.append('patientId', metadata.patientId);
     if (metadata.description)
@@ -100,10 +98,9 @@ export class HealthcareApiService {
 
     const headers: HeadersInit = {};
 
-    // Add API key if available (don't set Content-Type for FormData)
+    // Add API Management subscription key
     if (this.apiKey) {
-      (headers as Record<string, string>)['Authorization'] =
-        `Bearer ${this.apiKey}`;
+      (headers as Record<string, string>)['Ocp-Apim-Subscription-Key'] = this.apiKey;
     }
 
     try {
