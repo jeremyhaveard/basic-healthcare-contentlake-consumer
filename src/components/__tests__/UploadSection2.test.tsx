@@ -47,7 +47,7 @@ describe('UploadSection Component', () => {
   it('should render upload section', () => {
     render(<UploadSection />);
 
-    expect(screen.getByText('Upload Documents')).toBeInTheDocument();
+    expect(screen.getByText('Upload Healthcare Documents')).toBeInTheDocument();
   });
 
   it('should render without crashing', () => {
@@ -58,7 +58,9 @@ describe('UploadSection Component', () => {
     render(<UploadSection />);
 
     // Check that the upload section renders with proper structure
-    const uploadSection = screen.getByText('Upload Documents').closest('div');
+    const uploadSection = screen
+      .getByText('Upload Healthcare Documents')
+      .closest('div');
     expect(uploadSection).toBeInTheDocument();
   });
 });
