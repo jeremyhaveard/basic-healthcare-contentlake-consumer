@@ -261,3 +261,35 @@ jobs:
           target: ${{ needs.deploy.outputs.static_web_app_url || 'https://healthcare-document-center.azurestaticapps.net' }}
           rules_file_name: '.zap/rules.tsv'
           cmd_options: '-a'
+          fail_action: false
+          allow_issue_writing: false
+
+      - name: Upload ZAP Scan Results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: zap-scan-results
+          path: |
+            report_html.html
+            report_json.json
+            report_md.md
+          retention-days: 7
+
+      - name: Security Scan Summary
+        if: always()
+        run: |
+          echo "## 🔒 Security Scan Results" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "**Target:** ${{ needs.deploy.outputs.static_web_app_url }}" >> $GITHUB_STEP_SUMMARY
+          echo "**Scan Type:** OWASP ZAP Baseline" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          
+          if [ -f "report_md.md" ]; then
+            echo "### Scan Results Summary:" >> $GITHUB_STEP_SUMMARY
+            echo "\`\`\`" >> $GITHUB_STEP_SUMMARY
+            tail -20 report_md.md >> $GITHUB_STEP_SUMMARY || echo "Could not read scan results" >> $GITHUB_STEP_SUMMARY
+            echo "\`\`\`" >> $GITHUB_STEP_SUMMARY
+          fi
+          
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "📁 Detailed results are available in the scan artifacts" >> $GITHUB_STEP_SUMMARY

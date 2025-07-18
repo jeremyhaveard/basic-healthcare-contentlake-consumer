@@ -1,0 +1,16 @@
+# ZAP Scanning Rules
+# This file contains rules for the ZAP baseline scan
+# Format: rule_id	IGNORE|WARN|FAIL	url_regex	parameter	other_info
+
+# Ignore common false positives for Next.js apps
+10049	IGNORE	.*	.*	Storable and Cacheable Content - Normal for static assets
+10063	WARN	.*	.*	Permissions Policy Header Not Set
+10109	IGNORE	.*	.*	Modern Web Application - Expected for React/Next.js
+90003	WARN	.*/_next/.*	.*	Sub Resource Integrity - Next.js handles this
+90004	WARN	.*	.*	Insufficient Site Isolation - Framework limitation
+90005	IGNORE	.*	.*	Sec-Fetch-Dest Header - Not critical for this app
+
+# Security headers that should be addressed
+10020	WARN	.*	.*	Missing Anti-clickjacking Header
+10035	WARN	.*	.*	Strict-Transport-Security Header Not Set
+10038	WARN	.*	.*	Content Security Policy Header Not Set

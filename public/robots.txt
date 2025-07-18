@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Healthcare Document Center
+# Production deployment
+
+Sitemap: https://healthcare-document-center.azurestaticapps.net/sitemap.xml
