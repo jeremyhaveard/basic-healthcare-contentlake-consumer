@@ -94,7 +94,11 @@ export const ApiUpload: React.FC = () => {
         documentId: result.documentId,
       });
     } catch (error) {
-      console.error('Upload error:', error);
+      // Log error for debugging in development
+      if (process.env.NODE_ENV === 'development') {
+        // eslint-disable-next-line no-console
+        console.error('Upload error:', error);
+      }
 
       if (error instanceof HealthcareApiError) {
         setUploadStatus({

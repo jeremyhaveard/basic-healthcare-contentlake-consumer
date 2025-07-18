@@ -1,6 +1,6 @@
 // hooks/useUpload.ts
-import { useState, useCallback } from 'react';
 import type { UploadConfig } from '@/types/document';
+import { useCallback, useState } from 'react';
 
 export type UploadMethod = 'azure' | 'api';
 
@@ -39,19 +39,29 @@ export const useUpload = (): UseUploadResult => {
 
         if (method === 'azure') {
           // TODO: Implement Azure Blob Storage upload
-          console.log('Uploading to Azure:', {
-            file: file.name,
-            config: config.azure,
-          });
+          if (process.env.NODE_ENV === 'development') {
+            // eslint-disable-next-line no-console
+            console.log('Uploading to Azure:', {
+              file: file.name,
+              config: config.azure,
+            });
+          }
         } else {
           // TODO: Implement API upload
-          console.log('Uploading via API:', {
-            file: file.name,
-            config: config.api,
-          });
+          if (process.env.NODE_ENV === 'development') {
+            // eslint-disable-next-line no-console
+            console.log('Uploading via API:', {
+              file: file.name,
+              config: config.api,
+            });
+          }
         }
       } catch (error) {
-        console.error('Upload failed:', error);
+        // Log error for debugging in development
+        if (process.env.NODE_ENV === 'development') {
+          // eslint-disable-next-line no-console
+          console.error('Upload failed:', error);
+        }
         throw error;
       } finally {
         setIsUploading(false);

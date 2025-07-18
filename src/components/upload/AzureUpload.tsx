@@ -1,10 +1,10 @@
 // components/upload/AzureUpload.tsx
 'use client';
 
-import React, { useRef } from 'react';
-import { Upload } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
+import { Upload } from 'lucide-react';
+import React, { useRef } from 'react';
 
 export const AzureUpload: React.FC = () => {
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -12,7 +12,11 @@ export const AzureUpload: React.FC = () => {
   const handleDrop = (e: React.DragEvent) => {
     e.preventDefault();
     const files = Array.from(e.dataTransfer.files);
-    console.log('Dropped files:', files);
+    // TODO: Implement Azure storage upload
+    if (process.env.NODE_ENV === 'development') {
+      // eslint-disable-next-line no-console
+      console.log('Dropped files:', files);
+    }
   };
 
   const handleDragOver = (e: React.DragEvent) => {
@@ -25,7 +29,11 @@ export const AzureUpload: React.FC = () => {
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files || []);
-    console.log('Selected files:', files);
+    // TODO: Implement Azure storage upload
+    if (process.env.NODE_ENV === 'development') {
+      // eslint-disable-next-line no-console
+      console.log('Selected files:', files);
+    }
   };
 
   return (

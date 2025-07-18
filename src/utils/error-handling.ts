@@ -119,9 +119,11 @@ export class ErrorHandler {
     };
 
     if (process.env.NODE_ENV === 'development') {
+      // eslint-disable-next-line no-console
       console.error('Error:', logData);
     } else {
       // In production, send to monitoring service (Sentry, LogRocket, etc.)
+      // eslint-disable-next-line no-console
       console.error(JSON.stringify(logData));
     }
   }
