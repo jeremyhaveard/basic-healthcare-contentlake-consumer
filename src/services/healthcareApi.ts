@@ -40,7 +40,8 @@ export class HealthcareApiService {
     // Add API key if available
     if (this.apiKey) {
       // Use API Management subscription key header
-      (headers as Record<string, string>)['Ocp-Apim-Subscription-Key'] = this.apiKey;
+      (headers as Record<string, string>)['Ocp-Apim-Subscription-Key'] =
+        this.apiKey;
     }
 
     try {
@@ -100,7 +101,8 @@ export class HealthcareApiService {
 
     // Add API Management subscription key
     if (this.apiKey) {
-      (headers as Record<string, string>)['Ocp-Apim-Subscription-Key'] = this.apiKey;
+      (headers as Record<string, string>)['Ocp-Apim-Subscription-Key'] =
+        this.apiKey;
     }
 
     try {
