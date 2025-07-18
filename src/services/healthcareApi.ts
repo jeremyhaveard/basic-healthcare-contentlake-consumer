@@ -1,6 +1,10 @@
 // services/healthcareApi.ts
 import { healthcareApiConfig } from '@/config/env';
-import type { DocumentUploadRequest, DocumentUploadResponse, DocumentStatusResponse } from '@/types/document';
+import type {
+  DocumentStatusResponse,
+  DocumentUploadRequest,
+  DocumentUploadResponse,
+} from '@/types/document';
 
 export class HealthcareApiError extends Error {
   constructor(
@@ -27,7 +31,7 @@ export class HealthcareApiService {
     options: RequestInit = {}
   ): Promise<T> {
     const url = `${this.baseUrl}${endpoint}`;
-    
+
     const headers: HeadersInit = {
       'Content-Type': 'application/json',
       ...(options.headers as Record<string, string>),
@@ -35,7 +39,8 @@ export class HealthcareApiService {
 
     // Add API key if available
     if (this.apiKey) {
-      (headers as Record<string, string>)['Authorization'] = `Bearer ${this.apiKey}`;
+      (headers as Record<string, string>)['Authorization'] =
+        `Bearer ${this.apiKey}`;
       // Alternative header formats your API might use:
       // (headers as Record<string, string>)['X-API-Key'] = this.apiKey;
       // (headers as Record<string, string>)['Ocp-Apim-Subscription-Key'] = this.apiKey;
@@ -77,22 +82,28 @@ export class HealthcareApiService {
   /**
    * Upload a document to the healthcare API
    */
-  async uploadDocument(file: File, metadata: Partial<DocumentUploadRequest>): Promise<DocumentUploadResponse> {
+  async uploadDocument(
+    file: File,
+    metadata: Partial<DocumentUploadRequest>
+  ): Promise<DocumentUploadResponse> {
     const formData = new FormData();
     formData.append('file', file);
-    
+
     // Add metadata as form fields
     if (metadata.type) formData.append('type', metadata.type);
     if (metadata.patientId) formData.append('patientId', metadata.patientId);
-    if (metadata.description) formData.append('description', metadata.description);
+    if (metadata.description)
+      formData.append('description', metadata.description);
     if (metadata.tags) formData.append('tags', JSON.stringify(metadata.tags));
-    if (metadata.metadata) formData.append('metadata', JSON.stringify(metadata.metadata));
+    if (metadata.metadata)
+      formData.append('metadata', JSON.stringify(metadata.metadata));
 
     const headers: HeadersInit = {};
-    
+
     // Add API key if available (don't set Content-Type for FormData)
     if (this.apiKey) {
-      (headers as Record<string, string>)['Authorization'] = `Bearer ${this.apiKey}`;
+      (headers as Record<string, string>)['Authorization'] =
+        `Bearer ${this.apiKey}`;
     }
 
     try {
@@ -147,18 +158,21 @@ export class HealthcareApiService {
    */
   async testConnection(): Promise<{ status: string; message: string }> {
     try {
-      const response = await this.makeRequest<{ status: string; message: string }>('/health');
+      const response = await this.makeRequest<{
+        status: string;
+        message: string;
+      }>('/health');
       return response;
     } catch (error) {
       if (error instanceof HealthcareApiError) {
         return {
           status: 'error',
-          message: `Connection failed: ${error.message}`
+          message: `Connection failed: ${error.message}`,
         };
       }
       return {
         status: 'error',
-        message: 'Unknown connection error'
+        message: 'Unknown connection error',
       };
     }
   }

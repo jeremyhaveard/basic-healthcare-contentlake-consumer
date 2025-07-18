@@ -11,18 +11,13 @@ terraform {
     }
   }
 
-  # Azure Backend Configuration
-  # NOTE: Update these values after running the backend setup
-  # Run: cd ../backend && terraform apply
-  # Then update these values with the output from that run
-  backend "azurerm" {
-    # These values will be populated after backend setup
-    # storage_account_name = "tfstate<random-suffix>"
-    # container_name       = "tfstate"
-    # key                  = "healthcare-document-center.tfstate"
-    # resource_group_name  = "terraform-state-rg"
-    # subscription_id      = "<your-subscription-id>"
-  }
+  # Azure Backend Configuration - TEMPORARILY DISABLED
+  # Uncomment and configure after setting up GitHub secrets
+  # backend "azurerm" {
+  #   # Configuration will be provided via:
+  #   # - GitHub Actions: -backend-config parameters
+  #   # - Local development: backend.hcl file
+  # }
 }
 
 provider "azurerm" {

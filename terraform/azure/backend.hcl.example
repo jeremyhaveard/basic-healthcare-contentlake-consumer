@@ -1,0 +1,9 @@
+# Backend configuration for local development
+# Copy this file to backend.hcl and fill in your actual values
+# Usage: terraform init -backend-config=backend.hcl
+
+storage_account_name = "tfstate<your-suffix>"
+container_name       = "tfstate"
+key                  = "healthcare-document-center.tfstate"
+resource_group_name  = "terraform-state-rg"
+subscription_id      = "<your-subscription-id>"

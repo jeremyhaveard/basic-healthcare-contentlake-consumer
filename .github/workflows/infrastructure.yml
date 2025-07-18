@@ -87,6 +87,27 @@ jobs:
       - name: Terraform Init
         id: init
         run: |
+          echo "🔍 Checking required secrets..."
+          if [ -z "${{ secrets.TF_BACKEND_STORAGE_ACCOUNT }}" ]; then
+            echo "❌ TF_BACKEND_STORAGE_ACCOUNT secret is missing"
+            exit 1
+          fi
+          if [ -z "${{ secrets.TF_BACKEND_CONTAINER_NAME }}" ]; then
+            echo "❌ TF_BACKEND_CONTAINER_NAME secret is missing"
+            exit 1
+          fi
+          if [ -z "${{ secrets.TF_BACKEND_KEY }}" ]; then
+            echo "❌ TF_BACKEND_KEY secret is missing"
+            exit 1
+          fi
+          if [ -z "${{ secrets.TF_BACKEND_RESOURCE_GROUP }}" ]; then
+            echo "❌ TF_BACKEND_RESOURCE_GROUP secret is missing"
+            exit 1
+          fi
+          
+          echo "✅ All backend secrets are present"
+          echo "🚀 Initializing Terraform with backend configuration..."
+          
           terraform init \
             -backend-config="storage_account_name=${{ secrets.TF_BACKEND_STORAGE_ACCOUNT }}" \
             -backend-config="container_name=${{ secrets.TF_BACKEND_CONTAINER_NAME }}" \

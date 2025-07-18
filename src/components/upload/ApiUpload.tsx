@@ -1,14 +1,14 @@
 // components/upload/ApiUpload.tsx
 'use client';
 
-import React, { useRef, useState } from 'react';
-import { Upload, CheckCircle, XCircle, AlertCircle, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
-import { healthcareApi, HealthcareApiError } from '@/services/healthcareApi';
 import { healthcareApiConfig } from '@/config/env';
+import { healthcareApi, HealthcareApiError } from '@/services/healthcareApi';
 import type { DocumentType } from '@/types/document';
+import { AlertCircle, CheckCircle, Loader2, Upload } from 'lucide-react';
+import React, { useRef, useState } from 'react';
 
 interface UploadStatus {
   status: 'idle' | 'uploading' | 'success' | 'error';
@@ -19,10 +19,14 @@ interface UploadStatus {
 
 export const ApiUpload: React.FC = () => {
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const [uploadStatus, setUploadStatus] = useState<UploadStatus>({ status: 'idle', message: '' });
+  const [uploadStatus, setUploadStatus] = useState<UploadStatus>({
+    status: 'idle',
+    message: '',
+  });
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
   const [patientId, setPatientId] = useState('');
-  const [documentType, setDocumentType] = useState<DocumentType>('patient-record');
+  const [documentType, setDocumentType] =
+    useState<DocumentType>('patient-record');
   const [description, setDescription] = useState('');
   const [apiKey, setApiKey] = useState('');
 
@@ -30,7 +34,10 @@ export const ApiUpload: React.FC = () => {
     e.preventDefault();
     const files = Array.from(e.dataTransfer.files);
     setSelectedFiles(files);
-    setUploadStatus({ status: 'idle', message: `${files.length} file(s) selected` });
+    setUploadStatus({
+      status: 'idle',
+      message: `${files.length} file(s) selected`,
+    });
   };
 
   const handleDragOver = (e: React.DragEvent) => {
@@ -44,12 +51,19 @@ export const ApiUpload: React.FC = () => {
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files || []);
     setSelectedFiles(files);
-    setUploadStatus({ status: 'idle', message: `${files.length} file(s) selected` });
+    setUploadStatus({
+      status: 'idle',
+      message: `${files.length} file(s) selected`,
+    });
   };
 
   const uploadFile = async (file: File): Promise<void> => {
     try {
-      setUploadStatus({ status: 'uploading', message: `Uploading ${file.name}...`, progress: 0 });
+      setUploadStatus({
+        status: 'uploading',
+        message: `Uploading ${file.name}...`,
+        progress: 0,
+      });
 
       // Update API key if provided
       if (apiKey) {
@@ -69,29 +83,28 @@ export const ApiUpload: React.FC = () => {
           keywords: [documentType, patientId],
           customFields: {
             uploadMethod: 'api',
-            source: 'healthcare-document-center'
-          }
-        }
+            source: 'healthcare-document-center',
+          },
+        },
       });
 
       setUploadStatus({
         status: 'success',
         message: `Successfully uploaded ${file.name}`,
-        documentId: result.documentId
+        documentId: result.documentId,
       });
-
     } catch (error) {
       console.error('Upload error:', error);
-      
+
       if (error instanceof HealthcareApiError) {
         setUploadStatus({
           status: 'error',
-          message: `Upload failed: ${error.message} (Status: ${error.status})`
+          message: `Upload failed: ${error.message} (Status: ${error.status})`,
         });
       } else {
         setUploadStatus({
           status: 'error',
-          message: `Upload failed: ${error instanceof Error ? error.message : 'Unknown error'}`
+          message: `Upload failed: ${error instanceof Error ? error.message : 'Unknown error'}`,
         });
       }
     }
@@ -99,12 +112,18 @@ export const ApiUpload: React.FC = () => {
 
   const handleUpload = async () => {
     if (selectedFiles.length === 0) {
-      setUploadStatus({ status: 'error', message: 'Please select files to upload' });
+      setUploadStatus({
+        status: 'error',
+        message: 'Please select files to upload',
+      });
       return;
     }
 
     if (!patientId.trim()) {
-      setUploadStatus({ status: 'error', message: 'Please enter a Patient ID' });
+      setUploadStatus({
+        status: 'error',
+        message: 'Please enter a Patient ID',
+      });
       return;
     }
 
@@ -112,27 +131,30 @@ export const ApiUpload: React.FC = () => {
     for (const file of selectedFiles) {
       await uploadFile(file);
       // Small delay between uploads to prevent overwhelming the API
-      await new Promise(resolve => setTimeout(resolve, 500));
+      await new Promise((resolve) => setTimeout(resolve, 500));
     }
   };
 
   const testConnection = async () => {
-    setUploadStatus({ status: 'uploading', message: 'Testing API connection...' });
-    
+    setUploadStatus({
+      status: 'uploading',
+      message: 'Testing API connection...',
+    });
+
     try {
       if (apiKey) {
         healthcareApi.updateConfig({ apiKey });
       }
-      
+
       const result = await healthcareApi.testConnection();
       setUploadStatus({
         status: result.status === 'error' ? 'error' : 'success',
-        message: result.message
+        message: result.message,
       });
     } catch (error) {
       setUploadStatus({
         status: 'error',
-        message: `Connection test failed: ${error instanceof Error ? error.message : 'Unknown error'}`
+        message: `Connection test failed: ${error instanceof Error ? error.message : 'Unknown error'}`,
       });
     }
   };
@@ -154,24 +176,26 @@ export const ApiUpload: React.FC = () => {
     <div className="mb-8">
       <div className="mb-4 flex items-center">
         <div className="mr-2 h-4 w-4 rounded-full bg-green-600"></div>
-        <h3 className="text-lg font-medium text-gray-900">Healthcare API Upload</h3>
+        <h3 className="text-lg font-medium text-gray-900">
+          Healthcare API Upload
+        </h3>
       </div>
 
       {/* API Configuration */}
       <div className="mb-4 space-y-3">
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label className="mb-1 block text-sm font-medium text-gray-700">
             API Endpoint
           </label>
           <Input
             value={healthcareApiConfig.baseUrl}
             disabled
-            className="text-sm bg-gray-50"
+            className="bg-gray-50 text-sm"
           />
         </div>
-        
+
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label className="mb-1 block text-sm font-medium text-gray-700">
             API Key (Optional)
           </label>
           <Input
@@ -181,7 +205,7 @@ export const ApiUpload: React.FC = () => {
             placeholder="Enter your API key"
             className="text-sm"
           />
-          <p className="text-xs text-gray-500 mt-1">
+          <p className="mt-1 text-xs text-gray-500">
             Leave empty to use default configuration
           </p>
         </div>
@@ -199,7 +223,7 @@ export const ApiUpload: React.FC = () => {
       {/* Document Metadata */}
       <div className="mb-4 space-y-3">
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label className="mb-1 block text-sm font-medium text-gray-700">
             Patient ID *
           </label>
           <Input
@@ -212,7 +236,7 @@ export const ApiUpload: React.FC = () => {
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label className="mb-1 block text-sm font-medium text-gray-700">
             Document Type
           </label>
           <Select
@@ -225,13 +249,13 @@ export const ApiUpload: React.FC = () => {
               { value: 'medical-image', label: 'Medical Image' },
               { value: 'prescription', label: 'Prescription' },
               { value: 'discharge-summary', label: 'Discharge Summary' },
-              { value: 'insurance-document', label: 'Insurance Document' }
+              { value: 'insurance-document', label: 'Insurance Document' },
             ]}
           />
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label className="mb-1 block text-sm font-medium text-gray-700">
             Description (Optional)
           </label>
           <Input
@@ -260,10 +284,9 @@ export const ApiUpload: React.FC = () => {
       >
         <Upload className="mx-auto mb-3 h-10 w-10 text-green-600" />
         <p className="text-md mb-1 font-medium text-gray-900">
-          {selectedFiles.length > 0 
+          {selectedFiles.length > 0
             ? `${selectedFiles.length} file(s) selected`
-            : 'Drop files for API upload'
-          }
+            : 'Drop files for API upload'}
         </p>
         <p className="text-sm text-gray-600">
           Upload to healthcare-api-b98af810 • Up to 50MB
@@ -281,10 +304,15 @@ export const ApiUpload: React.FC = () => {
       {/* Selected Files */}
       {selectedFiles.length > 0 && (
         <div className="mb-4 rounded-lg border bg-gray-50 p-3">
-          <h4 className="text-sm font-medium text-gray-700 mb-2">Selected Files:</h4>
+          <h4 className="mb-2 text-sm font-medium text-gray-700">
+            Selected Files:
+          </h4>
           <ul className="space-y-1">
             {selectedFiles.map((file, index) => (
-              <li key={index} className="text-sm text-gray-600 flex items-center">
+              <li
+                key={index}
+                className="flex items-center text-sm text-gray-600"
+              >
                 <span className="truncate">{file.name}</span>
                 <span className="ml-auto text-xs">
                   ({(file.size / 1024 / 1024).toFixed(2)} MB)
@@ -297,15 +325,19 @@ export const ApiUpload: React.FC = () => {
 
       {/* Status Message */}
       {uploadStatus.message && (
-        <div className={`mb-4 flex items-center rounded-lg p-3 ${
-          uploadStatus.status === 'success' ? 'bg-green-50 text-green-800' :
-          uploadStatus.status === 'error' ? 'bg-red-50 text-red-800' :
-          'bg-blue-50 text-blue-800'
-        }`}>
+        <div
+          className={`mb-4 flex items-center rounded-lg p-3 ${
+            uploadStatus.status === 'success'
+              ? 'bg-green-50 text-green-800'
+              : uploadStatus.status === 'error'
+                ? 'bg-red-50 text-red-800'
+                : 'bg-blue-50 text-blue-800'
+          }`}
+        >
           {getStatusIcon()}
           <span className="ml-2 text-sm">{uploadStatus.message}</span>
           {uploadStatus.documentId && (
-            <span className="ml-2 text-xs font-mono bg-white px-2 py-1 rounded">
+            <span className="ml-2 rounded bg-white px-2 py-1 font-mono text-xs">
               ID: {uploadStatus.documentId}
             </span>
           )}
@@ -313,24 +345,31 @@ export const ApiUpload: React.FC = () => {
       )}
 
       {/* Upload Progress */}
-      {uploadStatus.status === 'uploading' && uploadStatus.progress !== undefined && (
-        <div className="mb-4">
-          <div className="bg-gray-200 rounded-full h-2">
-            <div 
-              className="bg-green-600 h-2 rounded-full transition-all duration-300"
-              style={{ width: `${uploadStatus.progress}%` }}
-            />
+      {uploadStatus.status === 'uploading' &&
+        uploadStatus.progress !== undefined && (
+          <div className="mb-4">
+            <div className="h-2 rounded-full bg-gray-200">
+              <div
+                className="h-2 rounded-full bg-green-600 transition-all duration-300"
+                style={{ width: `${uploadStatus.progress}%` }}
+              />
+            </div>
           </div>
-        </div>
-      )}
+        )}
 
       <Button
         variant="primary"
         onClick={handleUpload}
-        disabled={selectedFiles.length === 0 || uploadStatus.status === 'uploading' || !patientId.trim()}
+        disabled={
+          selectedFiles.length === 0 ||
+          uploadStatus.status === 'uploading' ||
+          !patientId.trim()
+        }
         className="w-full bg-green-600 hover:bg-green-700 focus:ring-green-500"
       >
-        {uploadStatus.status === 'uploading' ? 'Uploading...' : 'Upload to Healthcare API'}
+        {uploadStatus.status === 'uploading'
+          ? 'Uploading...'
+          : 'Upload to Healthcare API'}
       </Button>
     </div>
   );
