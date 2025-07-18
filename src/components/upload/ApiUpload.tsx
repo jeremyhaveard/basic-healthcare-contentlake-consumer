@@ -341,6 +341,12 @@ export const ApiUpload: React.FC = () => {
               {isTestingConnection ? 'Testing...' : 'Test Connection'}
             </Button>
 
+            {/* Debug Info */}
+            <div className="mt-2 text-xs text-gray-500">
+              <p>API Endpoint: {healthcareApiConfig.baseUrl}</p>
+              <p>Using Subscription Key: {healthcareApiConfig.apiKey ? 'Yes' : 'No'}</p>
+            </div>
+
             {/* Connection Status */}
             {connectionStatus && (
               <div

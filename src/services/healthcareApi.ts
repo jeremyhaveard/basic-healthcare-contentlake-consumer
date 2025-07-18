@@ -190,32 +190,46 @@ export class HealthcareApiService {
   }
 
   /**
-   * Test API connectivity
+   * Test API connectivity with comprehensive diagnostics
    */
   async testConnection(): Promise<{ status: string; message: string }> {
     try {
-      // Try a simple GET request to test connectivity
+      // First, test basic connectivity to the API Management gateway
       const url = `${this.baseUrl}`;
+      
+      // Set a reasonable timeout for the connection test
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 10000); // 10 second timeout
+      
       const response = await fetch(url, {
         method: 'GET',
         headers: {
           'Ocp-Apim-Subscription-Key': this.apiKey || '',
         },
+        signal: controller.signal,
+        mode: 'cors', // Explicitly request CORS
       });
+
+      clearTimeout(timeoutId);
 
       if (response.status === 404) {
         return {
           status: 'error',
-          message:
-            'API Management gateway is reachable, but backend API is not deployed. The Azure API Management service is working, but the backend healthcare API needs to be deployed and configured.',
+          message: 'API Management gateway is reachable, but backend API is not deployed. The Azure API Management service is working, but the backend healthcare API needs to be deployed and configured.',
         };
       }
 
       if (response.status === 401) {
         return {
           status: 'error',
-          message:
-            'Authentication failed - invalid subscription key. Please check your API Management subscription key configuration.',
+          message: 'Authentication failed - invalid subscription key. Please check your API Management subscription key configuration.',
+        };
+      }
+
+      if (response.status === 403) {
+        return {
+          status: 'error',
+          message: 'Access forbidden. Your subscription key may not have permission to access this API.',
         };
       }
 
@@ -228,12 +242,43 @@ export class HealthcareApiService {
 
       return {
         status: 'error',
-        message: `API returned ${response.status}: ${response.statusText}`,
+        message: `API returned ${response.status}: ${response.statusText}. The gateway is reachable but returned an unexpected status.`,
       };
     } catch (error) {
+      // Provide more specific error messages based on the error type
+      if (error instanceof Error) {
+        if (error.name === 'AbortError') {
+          return {
+            status: 'error',
+            message: 'Connection timeout: The API did not respond within 10 seconds. This could indicate network issues or that the API Management service is not running.',
+          };
+        }
+        
+        if (error.message.includes('Failed to fetch') || error.message.includes('NetworkError')) {
+          return {
+            status: 'error',
+            message: 'CORS or Network Error: Unable to connect to the API Management gateway. This is likely due to CORS (Cross-Origin Resource Sharing) restrictions. The Azure API Management service needs to be configured to allow requests from your domain (localhost:3000). Alternatively, this could be a network connectivity issue.',
+          };
+        }
+        
+        if (error.message.includes('CORS')) {
+          return {
+            status: 'error',
+            message: 'CORS error: The API Management service is not configured to allow requests from this domain (localhost:3000). Please configure CORS settings in Azure API Management.',
+          };
+        }
+        
+        if (error.message.includes('ERR_NETWORK')) {
+          return {
+            status: 'error',
+            message: 'Network error: Unable to connect to the API. Please check your internet connection and verify the API endpoint URL.',
+          };
+        }
+      }
+      
       return {
         status: 'error',
-        message: `Connection failed: ${error instanceof Error ? error.message : 'Unknown error'}. Please check your network connection and API configuration.`,
+        message: `Connection failed: ${error instanceof Error ? error.message : 'Unknown error'}. This is likely a CORS issue - the API Management service needs to allow requests from localhost:3000.`,
       };
     }
   }
