@@ -284,6 +284,15 @@ if [ -d ".github/workflows" ]; then
 
     if [ -f ".github/workflows/infrastructure.yml" ]; then
         print_success "Infrastructure workflow exists"
+
+        # Check for performance optimizations
+        if grep -q "actions/cache@v3" ".github/workflows/infrastructure.yml" && \
+           grep -q "plugin_cache_dir" ".github/workflows/infrastructure.yml" && \
+           grep -q "parallelism=10" ".github/workflows/infrastructure.yml"; then
+            print_success "Terraform performance optimizations detected"
+        else
+            track_warning "Terraform performance optimizations missing (see docs/GITHUB_ACTIONS_OPTIMIZATION.md)"
+        fi
     else
         track_warning "Infrastructure workflow missing"
     fi
@@ -338,6 +347,7 @@ REQUIRED_DOCS=(
     "PROJECT_STATUS.md"
     "AZURE_BACKEND_MIGRATION.md"
     "terraform/README.md"
+    "docs/GITHUB_ACTIONS_OPTIMIZATION.md"
 )
 
 for doc in "${REQUIRED_DOCS[@]}"; do
