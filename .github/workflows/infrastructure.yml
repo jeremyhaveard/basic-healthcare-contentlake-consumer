@@ -88,20 +88,30 @@ jobs:
         id: init
         run: |
           echo "🔍 Checking required secrets..."
+          echo "TF_BACKEND_STORAGE_ACCOUNT: ${{ secrets.TF_BACKEND_STORAGE_ACCOUNT != '' && '✅ Set' || '❌ Missing' }}"
+          echo "TF_BACKEND_CONTAINER_NAME: ${{ secrets.TF_BACKEND_CONTAINER_NAME != '' && '✅ Set' || '❌ Missing' }}"
+          echo "TF_BACKEND_KEY: ${{ secrets.TF_BACKEND_KEY != '' && '✅ Set' || '❌ Missing' }}"
+          echo "TF_BACKEND_RESOURCE_GROUP: ${{ secrets.TF_BACKEND_RESOURCE_GROUP != '' && '✅ Set' || '❌ Missing' }}"
+          echo "ARM_SUBSCRIPTION_ID: ${{ secrets.ARM_SUBSCRIPTION_ID != '' && '✅ Set' || '❌ Missing' }}"
+
           if [ -z "${{ secrets.TF_BACKEND_STORAGE_ACCOUNT }}" ]; then
-            echo "❌ TF_BACKEND_STORAGE_ACCOUNT secret is missing"
+            echo "❌ TF_BACKEND_STORAGE_ACCOUNT secret is missing - please add it to GitHub secrets"
+            echo "Value should be: tfstatexznyefsc"
             exit 1
           fi
           if [ -z "${{ secrets.TF_BACKEND_CONTAINER_NAME }}" ]; then
-            echo "❌ TF_BACKEND_CONTAINER_NAME secret is missing"
+            echo "❌ TF_BACKEND_CONTAINER_NAME secret is missing - please add it to GitHub secrets"
+            echo "Value should be: tfstate"
             exit 1
           fi
           if [ -z "${{ secrets.TF_BACKEND_KEY }}" ]; then
-            echo "❌ TF_BACKEND_KEY secret is missing"
+            echo "❌ TF_BACKEND_KEY secret is missing - please add it to GitHub secrets"
+            echo "Value should be: healthcare-document-center.tfstate"
             exit 1
           fi
           if [ -z "${{ secrets.TF_BACKEND_RESOURCE_GROUP }}" ]; then
-            echo "❌ TF_BACKEND_RESOURCE_GROUP secret is missing"
+            echo "❌ TF_BACKEND_RESOURCE_GROUP secret is missing - please add it to GitHub secrets"
+            echo "Value should be: terraform-state-rg"
             exit 1
           fi
 
@@ -170,7 +180,7 @@ jobs:
           (github.event_name == 'workflow_dispatch' && github.event.inputs.action == 'apply')
         run: |
           terraform apply \
-            -var="subscription_id=${{ secrets.AZURE_SUBSCRIPTION_ID }}" \
+            -var="subscription_id=${{ secrets.ARM_SUBSCRIPTION_ID }}" \
             -auto-approve \
             -parallelism=10 \
             -input=false \
@@ -180,7 +190,7 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && github.event.inputs.action == 'destroy'
         run: |
           terraform destroy \
-            -var="subscription_id=${{ secrets.AZURE_SUBSCRIPTION_ID }}" \
+            -var="subscription_id=${{ secrets.ARM_SUBSCRIPTION_ID }}" \
             -auto-approve
 
       - name: Get Terraform Outputs
