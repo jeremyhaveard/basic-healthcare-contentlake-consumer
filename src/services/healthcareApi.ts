@@ -19,11 +19,11 @@ export class HealthcareApiError extends Error {
 
 export class HealthcareApiService {
   private baseUrl: string;
-  private apiKey?: string;
+  private apiKey: string | undefined;
 
   constructor() {
     this.baseUrl = healthcareApiConfig.baseUrl;
-    this.apiKey = healthcareApiConfig.apiKey || undefined;
+    this.apiKey = healthcareApiConfig.apiKey;
   }
 
   private async makeRequest<T>(
