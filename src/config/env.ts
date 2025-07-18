@@ -15,6 +15,18 @@ const envSchema = z.object({
   NEXT_PUBLIC_AZURE_STORAGE_ACCOUNT: z.string().optional(),
   NEXT_PUBLIC_AZURE_CONTAINER_NAME: z.string().optional(),
   AZURE_STORAGE_ACCESS_KEY: z.string().optional(),
+  
+  // Azure Authentication (for service principal deployment)
+  AZURE_SUBSCRIPTION_ID: z.string().optional(),
+  AZURE_TENANT_ID: z.string().optional(),
+  AZURE_CLIENT_ID: z.string().optional(),
+  AZURE_CLIENT_SECRET: z.string().optional(),
+  
+  // Terraform Backend Configuration
+  TF_BACKEND_STORAGE_ACCOUNT: z.string().optional(),
+  TF_BACKEND_CONTAINER_NAME: z.string().default('tfstate'),
+  TF_BACKEND_KEY: z.string().default('healthcare-document-center.tfstate'),
+  TF_BACKEND_RESOURCE_GROUP: z.string().default('terraform-state-rg'),
 
   // Feature Flags
   NEXT_PUBLIC_ENABLE_ANALYTICS: z

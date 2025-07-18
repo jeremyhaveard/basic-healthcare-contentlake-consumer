@@ -1,3 +1,30 @@
+terraform {
+  required_version = ">= 1.0"
+  required_providers {
+    azurerm = {
+      source  = "hashicorp/azurerm"
+      version = "~> 3.0"
+    }
+    random = {
+      source  = "hashicorp/random"
+      version = "~> 3.0"
+    }
+  }
+
+  # Azure Backend Configuration
+  # NOTE: Update these values after running the backend setup
+  # Run: cd ../backend && terraform apply
+  # Then update these values with the output from that run
+  backend "azurerm" {
+    # These values will be populated after backend setup
+    # storage_account_name = "tfstate<random-suffix>"
+    # container_name       = "tfstate"
+    # key                  = "healthcare-document-center.tfstate"
+    # resource_group_name  = "terraform-state-rg"
+    # subscription_id      = "<your-subscription-id>"
+  }
+}
+
 provider "azurerm" {
   features {}
   subscription_id = var.subscription_id
@@ -7,6 +34,49 @@ resource "azurerm_resource_group" "healthcare_doc_center" {
   name     = "healthcare-document-center-rg"
   location = var.location
   tags     = var.tags
+}
+
+# Storage Account for application data (separate from Terraform state)
+resource "azurerm_storage_account" "healthcare_docs" {
+  name                            = "healthcaredocs${random_string.suffix.result}"
+  resource_group_name             = azurerm_resource_group.healthcare_doc_center.name
+  location                        = azurerm_resource_group.healthcare_doc_center.location
+  account_tier                    = "Standard"
+  account_replication_type        = "LRS"
+  enable_https_traffic_only       = true
+  min_tls_version                 = "TLS1_2"
+  allow_nested_items_to_be_public = false
+
+  # Enable blob versioning and soft delete for data protection
+  blob_properties {
+    versioning_enabled = true
+
+    delete_retention_policy {
+      days = 90 # Longer retention for healthcare data
+    }
+
+    container_delete_retention_policy {
+      days = 90
+    }
+  }
+
+  tags = merge(var.tags, {
+    purpose = "healthcare-document-storage"
+  })
+}
+
+# Generate random suffix for storage account uniqueness
+resource "random_string" "suffix" {
+  length  = 8
+  special = false
+  upper   = false
+}
+
+# Container for healthcare documents
+resource "azurerm_storage_container" "healthcare_documents" {
+  name                  = "documents"
+  storage_account_name  = azurerm_storage_account.healthcare_docs.name
+  container_access_type = "private"
 }
 
 resource "azurerm_static_web_app" "healthcare_doc_center" {
@@ -35,4 +105,37 @@ output "static_web_app_deployment_token" {
 # Output the Static Web App URL
 output "static_web_app_url" {
   value = "https://${azurerm_static_web_app.healthcare_doc_center.default_host_name}"
+}
+
+# Output storage account information for application configuration
+output "storage_account_name" {
+  description = "Name of the Azure Storage Account for healthcare documents"
+  value       = azurerm_storage_account.healthcare_docs.name
+}
+
+output "storage_account_primary_key" {
+  description = "Primary access key for the storage account"
+  value       = azurerm_storage_account.healthcare_docs.primary_access_key
+  sensitive   = true
+}
+
+output "storage_container_name" {
+  description = "Name of the storage container for documents"
+  value       = azurerm_storage_container.healthcare_documents.name
+}
+
+output "resource_group_name" {
+  description = "Name of the main resource group"
+  value       = azurerm_resource_group.healthcare_doc_center.name
+}
+
+# Environment variables for the application
+output "env_variables" {
+  description = "Environment variables to configure in the Static Web App"
+  value = {
+    NEXT_PUBLIC_AZURE_STORAGE_ACCOUNT = azurerm_storage_account.healthcare_docs.name
+    NEXT_PUBLIC_AZURE_CONTAINER_NAME  = azurerm_storage_container.healthcare_documents.name
+    AZURE_STORAGE_ACCESS_KEY          = azurerm_storage_account.healthcare_docs.primary_access_key
+  }
+  sensitive = true
 }
