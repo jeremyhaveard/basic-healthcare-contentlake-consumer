@@ -2,7 +2,7 @@
 const nextConfig = {
   // Static export configuration for Azure Static Web Apps
   output: 'export',
-  
+
   // Disable image optimization for static export
   images: {
     unoptimized: true,
@@ -10,21 +10,21 @@ const nextConfig = {
 
   // Recommended for static exports
   trailingSlash: true,
-  
+
   // Enable React strict mode for better development experience
   reactStrictMode: true,
-  
+
   // Enable experimental features
   experimental: {
     typedRoutes: true,
     optimizePackageImports: ['lucide-react'],
   },
-  
+
   // Environment variables configuration
   env: {
     CUSTOM_KEY: process.env.CUSTOM_KEY,
   },
-  
+
   // Webpack configuration for better optimization
   webpack: (config, { dev, isServer }) => {
     // Production optimizations
@@ -42,10 +42,10 @@ const nextConfig = {
         },
       };
     }
-    
+
     return config;
   },
-  
+
   // Security headers
   async headers() {
     return [

@@ -6,7 +6,7 @@ import type { AppError } from '@/types/common';
 export class AppErrorBase extends Error {
   public readonly code: string;
   public readonly timestamp: string;
-  public readonly details?: Record<string, unknown>;
+  public readonly details: Record<string, unknown> | undefined;
 
   constructor(message: string, code: string, details?: Record<string, unknown>) {
     super(message);
@@ -20,7 +20,7 @@ export class AppErrorBase extends Error {
     return {
       code: this.code,
       message: this.message,
-      details: this.details,
+      ...(this.details !== undefined && { details: this.details }),
       timestamp: this.timestamp,
     };
   }
@@ -57,7 +57,7 @@ export class FileUploadError extends AppErrorBase {
 }
 
 export class APIError extends AppErrorBase {
-  public readonly status?: number;
+  public readonly status: number | undefined;
 
   constructor(message: string, status?: number, details?: Record<string, unknown>) {
     super(message, 'API_ERROR', details);
@@ -97,7 +97,7 @@ export class ErrorHandler {
    */
   static log(error: unknown, context?: Record<string, unknown>): void {
     const formattedError = this.handle(error);
-    
+
     const logData = {
       ...formattedError,
       context,
@@ -237,9 +237,7 @@ export class CircuitBreaker<T extends (...args: never[]) => Promise<unknown>> {
 
   private shouldAttemptReset(): boolean {
     const { resetTimeout = 60000 } = this.options;
-    return this.lastFailureTime ? 
-      Date.now() - this.lastFailureTime >= resetTimeout : 
-      false;
+    return this.lastFailureTime ? Date.now() - this.lastFailureTime >= resetTimeout : false;
   }
 
   private onSuccess(): void {

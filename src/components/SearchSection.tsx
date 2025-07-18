@@ -24,14 +24,8 @@ const DATE_RANGE_OPTIONS = [
 ];
 
 export const SearchSection: React.FC = () => {
-  const {
-    searchQuery,
-    setSearchQuery,
-    filters,
-    updateFilters,
-    isSearching,
-    performSearch,
-  } = useSearch();
+  const { searchQuery, setSearchQuery, filters, updateFilters, isSearching, performSearch } =
+    useSearch();
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -45,23 +39,23 @@ export const SearchSection: React.FC = () => {
   };
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border p-6">
-      <div className="flex items-center mb-6">
-        <Search className="w-6 h-6 text-blue-600 mr-3" />
+    <div className="rounded-lg border bg-white p-6 shadow-sm">
+      <div className="mb-6 flex items-center">
+        <Search className="mr-3 h-6 w-6 text-blue-600" />
         <h2 className="text-xl font-semibold text-gray-900">Search Documents</h2>
       </div>
-      
+
       <form onSubmit={handleSearch} className="space-y-6">
         {/* Search Bar */}
         <div className="relative">
-          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+          <Search className="absolute top-1/2 left-3 h-5 w-5 -translate-y-1/2 transform text-gray-400" />
           <input
             type="text"
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            onChange={e => setSearchQuery(e.target.value)}
             onKeyPress={handleKeyPress}
             placeholder="Search by patient name, document type, or keywords..."
-            className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            className="w-full rounded-lg border border-gray-300 py-3 pr-4 pl-10 focus:border-transparent focus:ring-2 focus:ring-blue-500"
           />
         </div>
 
@@ -71,51 +65,65 @@ export const SearchSection: React.FC = () => {
             label="Document Type"
             options={DOCUMENT_TYPE_OPTIONS}
             value={filters.documentType}
-            onChange={(e) => updateFilters({ documentType: e.target.value as 'all' | 'lab-report' | 'medical-image' | 'patient-record' | 'prescription' })}
+            onChange={e =>
+              updateFilters({
+                documentType: e.target.value as
+                  | 'all'
+                  | 'lab-report'
+                  | 'medical-image'
+                  | 'patient-record'
+                  | 'prescription',
+              })
+            }
           />
           <Select
             label="Date Range"
             options={DATE_RANGE_OPTIONS}
             value={filters.dateRange}
-            onChange={(e) => updateFilters({ dateRange: e.target.value as 'all' | 'last-7-days' | 'last-30-days' | 'last-90-days' | 'custom' })}
+            onChange={e =>
+              updateFilters({
+                dateRange: e.target.value as
+                  | 'all'
+                  | 'last-7-days'
+                  | 'last-30-days'
+                  | 'last-90-days'
+                  | 'custom',
+              })
+            }
           />
         </div>
 
-        <Button
-          type="submit"
-          className="w-full"
-          disabled={isSearching || !searchQuery.trim()}
-        >
+        <Button type="submit" className="w-full" disabled={isSearching || !searchQuery.trim()}>
           {isSearching ? 'Searching...' : 'Search Documents'}
         </Button>
       </form>
 
       {/* Recent Searches */}
       <div className="mt-6">
-        <h3 className="text-sm font-medium text-gray-700 mb-3">Recent Searches</h3>
+        <h3 className="mb-3 text-sm font-medium text-gray-700">Recent Searches</h3>
         <div className="space-y-2">
           <button
             type="button"
-            className="flex items-center text-sm text-gray-600 hover:text-blue-600 cursor-pointer transition-colors"
+            className="flex cursor-pointer items-center text-sm text-gray-600 transition-colors hover:text-blue-600"
             onClick={() => setSearchQuery('Lab reports from last week')}
           >
-            <Calendar className="w-4 h-4 mr-2" />
+            <Calendar className="mr-2 h-4 w-4" />
             Lab reports from last week
           </button>
           <button
             type="button"
-            className="flex items-center text-sm text-gray-600 hover:text-blue-600 cursor-pointer transition-colors"
+            className="flex cursor-pointer items-center text-sm text-gray-600 transition-colors hover:text-blue-600"
             onClick={() => setSearchQuery('Patient discharge summaries')}
           >
-            <FileText className="w-4 h-4 mr-2" />
+            <FileText className="mr-2 h-4 w-4" />
             Patient discharge summaries
           </button>
           <button
             type="button"
-            className="flex items-center text-sm text-gray-600 hover:text-blue-600 cursor-pointer transition-colors"
+            className="flex cursor-pointer items-center text-sm text-gray-600 transition-colors hover:text-blue-600"
             onClick={() => setSearchQuery('MRI scans - radiology')}
           >
-            <Filter className="w-4 h-4 mr-2" />
+            <Filter className="mr-2 h-4 w-4" />
             MRI scans - radiology
           </button>
         </div>

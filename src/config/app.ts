@@ -8,7 +8,7 @@ export const APP_CONFIG = {
   name: 'Healthcare Document Center',
   version: '1.0.0',
   description: 'A secure, HIPAA-compliant healthcare document management system',
-  
+
   // File upload constraints
   upload: {
     maxFileSize: 100 * 1024 * 1024, // 100MB
@@ -16,14 +16,14 @@ export const APP_CONFIG = {
     allowedTypes: ['.pdf', '.docx', '.jpg', '.jpeg', '.png', '.dcm'] as const,
     chunkSize: 1024 * 1024, // 1MB chunks for large files
   },
-  
+
   // Search configuration
   search: {
     maxResults: 50,
     debounceMs: 300,
     minQueryLength: 2,
   },
-  
+
   // UI/UX settings
   ui: {
     itemsPerPage: 20,
@@ -37,7 +37,7 @@ export const APP_CONFIG = {
       '2xl': 1536,
     },
   },
-  
+
   // Session and security
   security: {
     sessionTimeout: 30 * 60 * 1000, // 30 minutes
@@ -45,7 +45,7 @@ export const APP_CONFIG = {
     lockoutDuration: 15 * 60 * 1000, // 15 minutes
     csrfTokenRefresh: 5 * 60 * 1000, // 5 minutes
   },
-  
+
   // Document types and their configurations
   documentTypes: {
     'lab-report': {
@@ -66,7 +66,7 @@ export const APP_CONFIG = {
       allowedFormats: ['.pdf', '.docx'],
       requiresPatientId: true,
     },
-    'prescription': {
+    prescription: {
       label: 'Prescription',
       maxSize: 10 * 1024 * 1024, // 10MB
       allowedFormats: ['.pdf', '.jpg', '.jpeg', '.png'],
@@ -84,13 +84,16 @@ export const APP_CONFIG = {
       allowedFormats: ['.pdf', '.docx'],
       requiresPatientId: false,
     },
-  } as Record<DocumentType, {
-    label: string;
-    maxSize: number;
-    allowedFormats: readonly string[];
-    requiresPatientId: boolean;
-  }>,
-  
+  } as Record<
+    DocumentType,
+    {
+      label: string;
+      maxSize: number;
+      allowedFormats: readonly string[];
+      requiresPatientId: boolean;
+    }
+  >,
+
   // API configuration
   api: {
     timeout: 30000, // 30 seconds
@@ -104,7 +107,7 @@ export const APP_CONFIG = {
       audit: '/api/audit',
     },
   },
-  
+
   // Feature flags
   features: {
     enableAuditLogging: true,
@@ -114,7 +117,7 @@ export const APP_CONFIG = {
     enableAdvancedSearch: true,
     enableFilePreview: true,
   },
-  
+
   // Routes
   routes: {
     home: '/',
@@ -132,5 +135,6 @@ export const APP_CONFIG = {
 export const { upload, search, ui, security, documentTypes, api, features, routes } = APP_CONFIG;
 
 // Type exports
-export type DocumentTypeConfig = typeof APP_CONFIG.documentTypes[keyof typeof APP_CONFIG.documentTypes];
-export type AppRoute = typeof APP_CONFIG.routes[keyof typeof APP_CONFIG.routes];
+export type DocumentTypeConfig =
+  (typeof APP_CONFIG.documentTypes)[keyof typeof APP_CONFIG.documentTypes];
+export type AppRoute = (typeof APP_CONFIG.routes)[keyof typeof APP_CONFIG.routes];

@@ -1,24 +1,24 @@
 // components/ErrorBoundary.tsx
 'use client';
 
-import React from 'react';
-import { AlertCircle, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
+import { AlertCircle, RefreshCw } from 'lucide-react';
+import React from 'react';
 
 interface ErrorBoundaryState {
   hasError: boolean;
-  error?: Error;
+  error: Error | undefined;
 }
 
 interface ErrorBoundaryProps {
   children: React.ReactNode;
-  fallback?: React.ComponentType<{ error?: Error; reset: () => void }>;
+  fallback?: React.ComponentType<{ error: Error | undefined; reset: () => void }>;
 }
 
 export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoundaryState> {
   constructor(props: ErrorBoundaryProps) {
     super(props);
-    this.state = { hasError: false };
+    this.state = { hasError: false, error: undefined };
   }
 
   static getDerivedStateFromError(error: Error): ErrorBoundaryState {
@@ -44,31 +44,27 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
 }
 
 interface ErrorFallbackProps {
-  error?: Error;
+  error: Error | undefined;
   reset: () => void;
 }
 
 const DefaultErrorFallback: React.FC<ErrorFallbackProps> = ({ error, reset }) => {
   return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
-      <div className="bg-white rounded-lg shadow-lg p-8 max-w-md w-full text-center">
-        <AlertCircle className="w-16 h-16 text-red-500 mx-auto mb-4" />
-        <h1 className="text-xl font-semibold text-gray-900 mb-2">
-          Something went wrong
-        </h1>
-        <p className="text-gray-600 mb-6">
+    <div className="flex min-h-screen items-center justify-center bg-gray-50 p-4">
+      <div className="w-full max-w-md rounded-lg bg-white p-8 text-center shadow-lg">
+        <AlertCircle className="mx-auto mb-4 h-16 w-16 text-red-500" />
+        <h1 className="mb-2 text-xl font-semibold text-gray-900">Something went wrong</h1>
+        <p className="mb-6 text-gray-600">
           We apologize for the inconvenience. An unexpected error occurred.
         </p>
         {error && process.env.NODE_ENV === 'development' && (
-          <details className="text-left mb-6 p-4 bg-gray-100 rounded border">
+          <details className="mb-6 rounded border bg-gray-100 p-4 text-left">
             <summary className="cursor-pointer font-medium">Error Details</summary>
-            <pre className="mt-2 text-sm text-red-600 whitespace-pre-wrap">
-              {error.message}
-            </pre>
+            <pre className="mt-2 text-sm whitespace-pre-wrap text-red-600">{error.message}</pre>
           </details>
         )}
         <Button onClick={reset} className="w-full">
-          <RefreshCw className="w-4 h-4 mr-2" />
+          <RefreshCw className="mr-2 h-4 w-4" />
           Try Again
         </Button>
       </div>

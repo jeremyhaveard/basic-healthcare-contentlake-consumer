@@ -1,11 +1,11 @@
-import type { BaseProps, LoadingState, AuditLogEntry } from './common';
+import type { AuditLogEntry, BaseProps } from './common';
 
 /**
  * Document type enumeration
  */
-export type DocumentType = 
+export type DocumentType =
   | 'lab-report'
-  | 'medical-image' 
+  | 'medical-image'
   | 'patient-record'
   | 'prescription'
   | 'discharge-summary'

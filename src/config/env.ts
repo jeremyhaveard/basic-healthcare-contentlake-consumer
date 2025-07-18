@@ -6,25 +6,40 @@ const envSchema = z.object({
   NEXT_PUBLIC_APP_NAME: z.string().default('Healthcare Document Center'),
   NEXT_PUBLIC_APP_VERSION: z.string().default('1.0.0'),
   NEXT_PUBLIC_APP_ENV: z.enum(['development', 'staging', 'production']).default('development'),
-  
+
   // API Configuration
   NEXT_PUBLIC_API_BASE_URL: z.string().url().default('http://localhost:3000/api'),
   API_SECRET_KEY: z.string().optional(),
-  
+
   // Azure Configuration
   NEXT_PUBLIC_AZURE_STORAGE_ACCOUNT: z.string().optional(),
   NEXT_PUBLIC_AZURE_CONTAINER_NAME: z.string().optional(),
   AZURE_STORAGE_ACCESS_KEY: z.string().optional(),
-  
+
   // Feature Flags
-  NEXT_PUBLIC_ENABLE_ANALYTICS: z.string().transform((val: string) => val === 'true').default('false'),
-  NEXT_PUBLIC_ENABLE_DARK_MODE: z.string().transform((val: string) => val === 'true').default('true'),
-  NEXT_PUBLIC_MAX_FILE_SIZE: z.string().transform((val: string) => parseInt(val, 10)).default('104857600'), // 100MB
-  
+  NEXT_PUBLIC_ENABLE_ANALYTICS: z
+    .string()
+    .transform((val: string) => val === 'true')
+    .default('false'),
+  NEXT_PUBLIC_ENABLE_DARK_MODE: z
+    .string()
+    .transform((val: string) => val === 'true')
+    .default('true'),
+  NEXT_PUBLIC_MAX_FILE_SIZE: z
+    .string()
+    .transform((val: string) => parseInt(val, 10))
+    .default('104857600'), // 100MB
+
   // HIPAA Compliance
-  NEXT_PUBLIC_ENABLE_AUDIT_LOGGING: z.string().transform((val: string) => val === 'true').default('true'),
-  NEXT_PUBLIC_SESSION_TIMEOUT: z.string().transform((val: string) => parseInt(val, 10)).default('1800000'), // 30 minutes
-  
+  NEXT_PUBLIC_ENABLE_AUDIT_LOGGING: z
+    .string()
+    .transform((val: string) => val === 'true')
+    .default('true'),
+  NEXT_PUBLIC_SESSION_TIMEOUT: z
+    .string()
+    .transform((val: string) => parseInt(val, 10))
+    .default('1800000'), // 30 minutes
+
   // Monitoring
   NEXT_PUBLIC_SENTRY_DSN: z.string().optional(),
   LOG_LEVEL: z.enum(['debug', 'info', 'warn', 'error']).default('info'),

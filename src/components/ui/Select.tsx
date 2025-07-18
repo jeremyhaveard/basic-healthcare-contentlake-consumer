@@ -20,10 +20,7 @@ const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
     return (
       <div className="space-y-1">
         {label && (
-          <label 
-            htmlFor={selectId}
-            className="block text-sm font-medium text-gray-700"
-          >
+          <label htmlFor={selectId} className="block text-sm font-medium text-gray-700">
             {label}
           </label>
         )}
@@ -31,15 +28,15 @@ const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
           ref={ref}
           id={selectId}
           className={cn(
-            'w-full border border-gray-300 rounded-md px-3 py-2 text-sm',
-            'focus:ring-2 focus:ring-blue-500 focus:border-transparent',
-            'disabled:opacity-50 disabled:cursor-not-allowed',
+            'w-full rounded-md border border-gray-300 px-3 py-2 text-sm',
+            'focus:border-transparent focus:ring-2 focus:ring-blue-500',
+            'disabled:cursor-not-allowed disabled:opacity-50',
             error && 'border-red-300 focus:ring-red-500',
             className
           )}
           {...props}
         >
-          {options.map((option) => (
+          {options.map(option => (
             <option key={option.value} value={option.value}>
               {option.label}
             </option>

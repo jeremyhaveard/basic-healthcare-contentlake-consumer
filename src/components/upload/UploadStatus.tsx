@@ -63,19 +63,17 @@ export const UploadStatus: React.FC = () => {
 
   return (
     <div className="mt-6 border-t pt-4">
-      <h3 className="text-sm font-medium text-gray-700 mb-3">Recent Uploads</h3>
+      <h3 className="mb-3 text-sm font-medium text-gray-700">Recent Uploads</h3>
       <div className="space-y-2">
-        {mockUploads.map((upload) => {
+        {mockUploads.map(upload => {
           const statusDisplay = getStatusDisplay(upload.status, upload.method);
           return (
             <div key={upload.id} className="flex items-center justify-between text-sm">
               <div className="flex items-center">
-                <div className={`w-2 h-2 rounded-full mr-2 ${getMethodColor(upload.method)}`}></div>
+                <div className={`mr-2 h-2 w-2 rounded-full ${getMethodColor(upload.method)}`}></div>
                 <span className="text-gray-600">{upload.name}</span>
               </div>
-              <span className={statusDisplay.className}>
-                {statusDisplay.text}
-              </span>
+              <span className={statusDisplay.className}>{statusDisplay.text}</span>
             </div>
           );
         })}

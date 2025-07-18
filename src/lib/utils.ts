@@ -13,11 +13,11 @@ export function cn(...inputs: ClassValue[]): string {
  */
 export function formatFileSize(bytes: number): string {
   if (bytes === 0) return '0 Bytes';
-  
+
   const k = 1024;
   const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB'];
   const i = Math.floor(Math.log(bytes) / Math.log(k));
-  
+
   return `${parseFloat((bytes / Math.pow(k, i)).toFixed(2))} ${sizes[i] ?? 'Bytes'}`;
 }
 
@@ -26,7 +26,7 @@ export function formatFileSize(bytes: number): string {
  */
 export function formatDate(date: Date | string, options?: Intl.DateTimeFormatOptions): string {
   const dateObj = typeof date === 'string' ? new Date(date) : date;
-  
+
   const defaultOptions: Intl.DateTimeFormatOptions = {
     year: 'numeric',
     month: 'short',
@@ -34,7 +34,7 @@ export function formatDate(date: Date | string, options?: Intl.DateTimeFormatOpt
     hour: '2-digit',
     minute: '2-digit',
   };
-  
+
   return new Intl.DateTimeFormat('en-US', { ...defaultOptions, ...options }).format(dateObj);
 }
 
@@ -45,7 +45,7 @@ export function formatRelativeTime(date: Date | string): string {
   const dateObj = typeof date === 'string' ? new Date(date) : date;
   const now = new Date();
   const diffInSeconds = Math.floor((now.getTime() - dateObj.getTime()) / 1000);
-  
+
   const timeUnits = [
     { unit: 'year', seconds: 31536000 },
     { unit: 'month', seconds: 2592000 },
@@ -54,14 +54,17 @@ export function formatRelativeTime(date: Date | string): string {
     { unit: 'hour', seconds: 3600 },
     { unit: 'minute', seconds: 60 },
   ];
-  
+
   for (const { unit, seconds } of timeUnits) {
     const interval = Math.floor(diffInSeconds / seconds);
     if (interval >= 1) {
-      return new Intl.RelativeTimeFormat('en', { numeric: 'auto' }).format(-interval, unit as Intl.RelativeTimeFormatUnit);
+      return new Intl.RelativeTimeFormat('en', { numeric: 'auto' }).format(
+        -interval,
+        unit as Intl.RelativeTimeFormatUnit
+      );
     }
   }
-  
+
   return 'just now';
 }
 
@@ -73,7 +76,7 @@ export function debounce<T extends (...args: Parameters<T>) => ReturnType<T>>(
   delay: number
 ): (...args: Parameters<T>) => void {
   let timeoutId: NodeJS.Timeout;
-  
+
   return (...args: Parameters<T>) => {
     clearTimeout(timeoutId);
     timeoutId = setTimeout(() => func(...args), delay);
@@ -88,7 +91,7 @@ export function throttle<T extends (...args: Parameters<T>) => ReturnType<T>>(
   limit: number
 ): (...args: Parameters<T>) => void {
   let inThrottle: boolean;
-  
+
   return (...args: Parameters<T>) => {
     if (!inThrottle) {
       func(...args);
@@ -104,11 +107,11 @@ export function throttle<T extends (...args: Parameters<T>) => ReturnType<T>>(
 export function generateId(prefix = '', length = 8): string {
   const chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
   let result = '';
-  
+
   for (let i = 0; i < length; i++) {
     result += chars.charAt(Math.floor(Math.random() * chars.length));
   }
-  
+
   return prefix ? `${prefix}-${result}` : result;
 }
 

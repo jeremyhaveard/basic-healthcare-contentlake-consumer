@@ -1,0 +1,18 @@
+{
+  "recommendations": [
+    "bradlc.vscode-tailwindcss",
+    "esbenp.prettier-vscode",
+    "ms-vscode.vscode-typescript-next",
+    "dbaeumer.vscode-eslint",
+    "ms-playwright.playwright",
+    "orta.vscode-jest",
+    "christian-kohler.path-intellisense",
+    "ms-vscode.vscode-json",
+    "redhat.vscode-yaml",
+    "formulahendry.auto-rename-tag",
+    "bradlc.vscode-tailwindcss",
+    "aaron-bond.better-comments",
+    "usernamehw.errorlens",
+    "gruntfuggly.todo-tree"
+  ]
+}
