@@ -11,13 +11,13 @@ terraform {
     }
   }
 
-  # Azure Backend Configuration - TEMPORARILY DISABLED
-  # Uncomment and configure after setting up GitHub secrets
-  # backend "azurerm" {
-  #   # Configuration will be provided via:
-  #   # - GitHub Actions: -backend-config parameters
-  #   # - Local development: backend.hcl file
-  # }
+  # Azure Backend Configuration
+  # Backend configuration provided via GitHub Actions or backend.hcl file
+  backend "azurerm" {
+    # Configuration will be provided via:
+    # - GitHub Actions: -backend-config parameters
+    # - Local development: backend.hcl file
+  }
 }
 
 provider "azurerm" {

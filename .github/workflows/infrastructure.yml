@@ -75,9 +75,9 @@ jobs:
       - name: Azure Login
         uses: azure/login@v1
         with:
-          client-id: ${{ secrets.AZURE_CLIENT_ID }}
-          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
-          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+          client-id: ${{ secrets.ARM_CLIENT_ID }}
+          tenant-id: ${{ secrets.ARM_TENANT_ID }}
+          subscription-id: ${{ secrets.ARM_SUBSCRIPTION_ID }}
 
       - name: Terraform Format Check
         id: fmt
@@ -104,16 +104,16 @@ jobs:
             echo "❌ TF_BACKEND_RESOURCE_GROUP secret is missing"
             exit 1
           fi
-          
+
           echo "✅ All backend secrets are present"
           echo "🚀 Initializing Terraform with backend configuration..."
-          
+
           terraform init \
             -backend-config="storage_account_name=${{ secrets.TF_BACKEND_STORAGE_ACCOUNT }}" \
             -backend-config="container_name=${{ secrets.TF_BACKEND_CONTAINER_NAME }}" \
             -backend-config="key=${{ secrets.TF_BACKEND_KEY }}" \
             -backend-config="resource_group_name=${{ secrets.TF_BACKEND_RESOURCE_GROUP }}" \
-            -backend-config="subscription_id=${{ secrets.AZURE_SUBSCRIPTION_ID }}" \
+            -backend-config="subscription_id=${{ secrets.ARM_SUBSCRIPTION_ID }}" \
             -upgrade=false \
             -input=false
 
@@ -125,7 +125,7 @@ jobs:
         id: plan
         run: |
           terraform plan \
-            -var="subscription_id=${{ secrets.AZURE_SUBSCRIPTION_ID }}" \
+            -var="subscription_id=${{ secrets.ARM_SUBSCRIPTION_ID }}" \
             -out=tfplan \
             -detailed-exitcode \
             -parallelism=10 \

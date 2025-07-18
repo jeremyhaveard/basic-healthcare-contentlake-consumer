@@ -68,8 +68,9 @@ Once the secrets are set, re-run the failed GitHub Actions workflow.
 ## 🔍 **Debugging the Current Issue**
 
 The current error means one of these secrets is missing or empty:
+
 - `TF_BACKEND_STORAGE_ACCOUNT`
-- `TF_BACKEND_CONTAINER_NAME` 
+- `TF_BACKEND_CONTAINER_NAME`
 - `TF_BACKEND_KEY`
 - `TF_BACKEND_RESOURCE_GROUP`
 
