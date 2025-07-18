@@ -33,7 +33,7 @@ terraform/
 ├── backend/                    # Backend infrastructure setup
 │   ├── main.tf                # Storage account and Key Vault
 │   └── variables.tf           # Backend configuration variables
-├── azure/                     # Main application infrastructure  
+├── azure/                     # Main application infrastructure
 │   ├── main.tf               # Updated with Azure backend
 │   ├── variables.tf          # Application variables
 │   └── backend.conf          # Backend config (auto-generated)
@@ -52,6 +52,7 @@ scripts/
 ## 🔧 Setup Process
 
 ### 1. Backend Infrastructure
+
 The following Azure resources are created for state management:
 
 - **Resource Group**: `terraform-state-rg`
@@ -60,6 +61,7 @@ The following Azure resources are created for state management:
 - **Key Vault**: `kv-tfstate-<random-suffix>`
 
 ### 2. Backend Configuration
+
 ```hcl
 terraform {
   backend "azurerm" {
@@ -73,6 +75,7 @@ terraform {
 ```
 
 ### 3. Enhanced Infrastructure
+
 The main infrastructure now includes:
 
 - **Healthcare Document Storage**: Separate from Terraform state
@@ -85,10 +88,11 @@ The main infrastructure now includes:
 ### Option 1: Automated Setup (Recommended)
 
 1. **Run the Setup Script**
+
    ```bash
    # Make executable
    chmod +x scripts/setup-azure-backend.sh
-   
+
    # Run setup
    ./scripts/setup-azure-backend.sh
    ```
@@ -104,6 +108,7 @@ The main infrastructure now includes:
 ### Option 2: Manual Setup
 
 1. **Create Backend Infrastructure**
+
    ```bash
    cd terraform/backend
    terraform init
@@ -146,6 +151,7 @@ Use the provided management script for common operations:
 ## 🔐 Security Features
 
 ### State File Security
+
 - ✅ Encrypted storage in Azure
 - ✅ Private container access
 - ✅ HTTPS-only traffic
@@ -154,12 +160,14 @@ Use the provided management script for common operations:
 - ✅ Blob versioning enabled
 
 ### Access Control
+
 - ✅ Azure RBAC integration
 - ✅ Service principal authentication
 - ✅ Least privilege principles
 - ✅ Audit logging enabled
 
 ### Compliance
+
 - ✅ HIPAA-ready configuration
 - ✅ Healthcare data retention policies
 - ✅ Secure key management
@@ -187,7 +195,7 @@ Configure these in your GitHub repository settings:
 
 ```
 AZURE_CLIENT_ID              # Service principal client ID
-AZURE_TENANT_ID              # Azure tenant ID  
+AZURE_TENANT_ID              # Azure tenant ID
 AZURE_SUBSCRIPTION_ID        # Azure subscription ID
 TF_BACKEND_STORAGE_ACCOUNT   # Backend storage account name
 TF_BACKEND_CONTAINER_NAME    # Backend container name
@@ -198,12 +206,14 @@ TF_BACKEND_RESOURCE_GROUP   # Backend resource group
 ## 📊 Monitoring and Maintenance
 
 ### State Management
+
 - **Backup Strategy**: Automatic blob versioning with 30-day retention
 - **Recovery Process**: Point-in-time restore from blob versions
 - **Access Monitoring**: Azure Activity Log integration
 - **Cost Optimization**: LRS storage for cost efficiency
 
 ### Infrastructure Monitoring
+
 - **Resource Health**: Azure Resource Health integration
 - **Cost Tracking**: Azure Cost Management tags
 - **Security Alerts**: Azure Security Center recommendations
@@ -211,14 +221,14 @@ TF_BACKEND_RESOURCE_GROUP   # Backend resource group
 
 ## 🔄 Migration Benefits
 
-| Aspect | Before | After | Improvement |
-|--------|---------|--------|-------------|
-| State Storage | Local files | Azure Storage | ✅ Centralized |
-| Team Access | Manual sharing | Automatic sync | ✅ Collaborative |
-| Security | File-based | Encrypted + RBAC | ✅ Enterprise-grade |
-| Backup | Manual | Automated | ✅ Reliable |
-| CI/CD | Limited | Full automation | ✅ DevOps-ready |
-| Compliance | Basic | HIPAA-ready | ✅ Healthcare-compliant |
+| Aspect        | Before         | After            | Improvement             |
+| ------------- | -------------- | ---------------- | ----------------------- |
+| State Storage | Local files    | Azure Storage    | ✅ Centralized          |
+| Team Access   | Manual sharing | Automatic sync   | ✅ Collaborative        |
+| Security      | File-based     | Encrypted + RBAC | ✅ Enterprise-grade     |
+| Backup        | Manual         | Automated        | ✅ Reliable             |
+| CI/CD         | Limited        | Full automation  | ✅ DevOps-ready         |
+| Compliance    | Basic          | HIPAA-ready      | ✅ Healthcare-compliant |
 
 ## 📚 Additional Resources
 
@@ -240,8 +250,9 @@ TF_BACKEND_RESOURCE_GROUP   # Backend resource group
 **🏆 Achievement Unlocked: Enterprise-Grade Infrastructure!**
 
 Your Healthcare Document Center now has production-ready infrastructure with:
+
 - Secure remote state management
-- Automated deployment pipelines  
+- Automated deployment pipelines
 - Healthcare compliance features
 - Team collaboration capabilities
 - Enterprise security standards

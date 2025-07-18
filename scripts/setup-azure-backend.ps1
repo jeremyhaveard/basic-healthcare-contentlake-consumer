@@ -100,20 +100,20 @@ $confirm = Read-Host "Do you want to create the backend infrastructure? (y/N)"
 if ($confirm -match "^[Yy]$") {
     Write-Status "Creating backend infrastructure..."
     terraform apply -var="subscription_id=$SubscriptionId" -auto-approve
-    
+
     Write-Success "Backend infrastructure created successfully!"
-    
+
     # Get outputs for backend configuration
     $StorageAccount = terraform output -raw storage_account_name
     $ContainerName = terraform output -raw storage_container_name
     $ResourceGroup = terraform output -raw resource_group_name
-    
+
     Write-Success "Backend Configuration Details:"
     Write-Host "  Storage Account: $StorageAccount"
     Write-Host "  Container: $ContainerName"
     Write-Host "  Resource Group: $ResourceGroup"
     Write-Host "  Subscription ID: $SubscriptionId"
-    
+
     # Create backend configuration file
     $BackendConfigFile = Join-Path $ScriptDir "..\terraform\azure\backend.conf"
     $BackendConfig = @"
@@ -123,24 +123,24 @@ key                  = "healthcare-document-center.tfstate"
 resource_group_name  = "$ResourceGroup"
 subscription_id      = "$SubscriptionId"
 "@
-    
+
     Set-Content -Path $BackendConfigFile -Value $BackendConfig
     Write-Success "Backend configuration saved to: $BackendConfigFile"
-    
+
     # Update the main Terraform configuration
     Write-Status "Updating main Terraform configuration..."
     $MainTfFile = Join-Path $ScriptDir "..\terraform\azure\main.tf"
-    
+
     $content = Get-Content $MainTfFile -Raw
     $content = $content -replace '# storage_account_name = "tfstate<random-suffix>"', "storage_account_name = `"$StorageAccount`""
     $content = $content -replace '# container_name       = "tfstate"', "container_name       = `"$ContainerName`""
     $content = $content -replace '# key                  = "healthcare-document-center.tfstate"', 'key                  = "healthcare-document-center.tfstate"'
     $content = $content -replace '# resource_group_name  = "terraform-state-rg"', "resource_group_name  = `"$ResourceGroup`""
     $content = $content -replace '# subscription_id      = "<your-subscription-id>"', "subscription_id      = `"$SubscriptionId`""
-    
+
     Set-Content -Path $MainTfFile -Value $content
     Write-Success "Main Terraform configuration updated!"
-    
+
     Write-Host ""
     Write-Success "🎉 Azure Backend Setup Complete!" -ForegroundColor Green
     Write-Host "=========================================="
@@ -152,7 +152,7 @@ subscription_id      = "$SubscriptionId"
     Write-Host "4. terraform apply"
     Write-Host ""
     Write-Status "Your Terraform state will now be stored securely in Azure Storage!"
-    
+
 } else {
     Write-Warning "Backend setup cancelled."
 }

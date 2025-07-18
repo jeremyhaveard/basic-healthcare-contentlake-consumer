@@ -162,11 +162,11 @@ output "backend_config" {
 output "next_steps" {
   description = "Instructions for setting up the backend in main Terraform configuration"
   value       = <<-EOT
-    
+
     🎯 NEXT STEPS TO CONFIGURE TERRAFORM BACKEND:
-    
+
     1. Copy the backend configuration to your main Terraform files:
-       
+
        terraform {
          backend "azurerm" {
            storage_account_name = "${azurerm_storage_account.terraform_state.name}"
@@ -176,19 +176,19 @@ output "next_steps" {
            subscription_id      = "${data.azurerm_client_config.current.subscription_id}"
          }
        }
-    
+
     2. Initialize the backend in your main Terraform directory:
        cd ../
        terraform init -reconfigure
-    
+
     3. Migrate existing state (if any):
        terraform init -migrate-state
-    
+
     4. Store the storage account key securely:
        Storage Account: ${azurerm_storage_account.terraform_state.name}
        Key Vault: ${azurerm_key_vault.terraform_state.name}
-    
+
     ✅ Your Terraform state will now be stored securely in Azure!
-    
+
   EOT
 }

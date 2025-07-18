@@ -81,12 +81,12 @@ check_prerequisites() {
 navigate_to_terraform() {
     SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
     TERRAFORM_DIR="$SCRIPT_DIR/../terraform/azure"
-    
+
     if [ ! -d "$TERRAFORM_DIR" ]; then
         print_error "Terraform directory not found: $TERRAFORM_DIR"
         exit 1
     fi
-    
+
     cd "$TERRAFORM_DIR"
     print_status "Working in: $(pwd)"
 }
@@ -94,7 +94,7 @@ navigate_to_terraform() {
 # Initialize Terraform
 terraform_init() {
     print_status "Initializing Terraform with Azure backend..."
-    
+
     # Check if backend configuration exists
     if [ -f "backend.conf" ]; then
         print_status "Using backend configuration from backend.conf"
@@ -104,17 +104,17 @@ terraform_init() {
         print_warning "You may need to run the backend setup script first."
         terraform init -reconfigure
     fi
-    
+
     print_success "Terraform initialized successfully!"
 }
 
 # Plan Terraform changes
 terraform_plan() {
     print_status "Creating Terraform execution plan..."
-    
+
     # Get current subscription ID
     SUBSCRIPTION_ID=$(az account show --query id -o tsv 2>/dev/null || echo "")
-    
+
     if [ -n "$SUBSCRIPTION_ID" ]; then
         terraform plan -var="subscription_id=$SUBSCRIPTION_ID" "$@"
     else
@@ -125,14 +125,14 @@ terraform_plan() {
 # Apply Terraform changes
 terraform_apply() {
     print_status "Applying Terraform configuration..."
-    
+
     # Get current subscription ID
     SUBSCRIPTION_ID=$(az account show --query id -o tsv 2>/dev/null || echo "")
-    
+
     echo ""
     print_warning "This will create/modify Azure resources."
     read -p "Do you want to continue? (y/N): " confirm
-    
+
     if [[ $confirm =~ ^[Yy]$ ]]; then
         if [ -n "$SUBSCRIPTION_ID" ]; then
             terraform apply -var="subscription_id=$SUBSCRIPTION_ID" "$@"
@@ -140,12 +140,12 @@ terraform_apply() {
             terraform apply "$@"
         fi
         print_success "Infrastructure deployed successfully!"
-        
+
         # Show important outputs
         echo ""
         print_status "Important outputs:"
         terraform output static_web_app_url 2>/dev/null || echo "Static Web App URL: Not available"
-        
+
     else
         print_warning "Apply cancelled."
     fi
@@ -157,11 +157,11 @@ terraform_destroy() {
     print_error "This action cannot be undone."
     echo ""
     read -p "Are you sure you want to destroy the infrastructure? (type 'yes' to confirm): " confirm
-    
+
     if [ "$confirm" = "yes" ]; then
         # Get current subscription ID
         SUBSCRIPTION_ID=$(az account show --query id -o tsv 2>/dev/null || echo "")
-        
+
         if [ -n "$SUBSCRIPTION_ID" ]; then
             terraform destroy -var="subscription_id=$SUBSCRIPTION_ID" "$@"
         else
@@ -205,10 +205,10 @@ main() {
         show_help
         exit 0
     fi
-    
+
     check_prerequisites
     navigate_to_terraform
-    
+
     case "$1" in
         init)
             shift

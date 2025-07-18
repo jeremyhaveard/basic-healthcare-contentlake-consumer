@@ -81,20 +81,20 @@ read -p "Do you want to create the backend infrastructure? (y/N): " confirm
 if [[ $confirm =~ ^[Yy]$ ]]; then
     print_status "Creating backend infrastructure..."
     terraform apply -var="subscription_id=$SUBSCRIPTION_ID" -auto-approve
-    
+
     print_success "Backend infrastructure created successfully!"
-    
+
     # Get outputs for backend configuration
     STORAGE_ACCOUNT=$(terraform output -raw storage_account_name)
     CONTAINER_NAME=$(terraform output -raw storage_container_name)
     RESOURCE_GROUP=$(terraform output -raw resource_group_name)
-    
+
     print_success "Backend Configuration Details:"
     echo "  Storage Account: $STORAGE_ACCOUNT"
     echo "  Container: $CONTAINER_NAME"
     echo "  Resource Group: $RESOURCE_GROUP"
     echo "  Subscription ID: $SUBSCRIPTION_ID"
-    
+
     # Create backend configuration file
     BACKEND_CONFIG_FILE="$SCRIPT_DIR/../terraform/azure/backend.conf"
     cat > "$BACKEND_CONFIG_FILE" << EOF
@@ -104,24 +104,24 @@ key                  = "healthcare-document-center.tfstate"
 resource_group_name  = "$RESOURCE_GROUP"
 subscription_id      = "$SUBSCRIPTION_ID"
 EOF
-    
+
     print_success "Backend configuration saved to: $BACKEND_CONFIG_FILE"
-    
+
     # Update the main Terraform configuration
     print_status "Updating main Terraform configuration..."
     MAIN_TF_FILE="$SCRIPT_DIR/../terraform/azure/main.tf"
-    
+
     # Create a temporary file with the updated backend configuration
     sed "s|# storage_account_name = \"tfstate<random-suffix>\"|storage_account_name = \"$STORAGE_ACCOUNT\"|g" "$MAIN_TF_FILE" | \
     sed "s|# container_name       = \"tfstate\"|container_name       = \"$CONTAINER_NAME\"|g" | \
     sed "s|# key                  = \"healthcare-document-center.tfstate\"|key                  = \"healthcare-document-center.tfstate\"|g" | \
     sed "s|# resource_group_name  = \"terraform-state-rg\"|resource_group_name  = \"$RESOURCE_GROUP\"|g" | \
     sed "s|# subscription_id      = \"<your-subscription-id>\"|subscription_id      = \"$SUBSCRIPTION_ID\"|g" > "$MAIN_TF_FILE.tmp"
-    
+
     mv "$MAIN_TF_FILE.tmp" "$MAIN_TF_FILE"
-    
+
     print_success "Main Terraform configuration updated!"
-    
+
     echo ""
     print_success "🎉 Azure Backend Setup Complete!"
     echo "=========================================="
@@ -133,7 +133,7 @@ EOF
     echo "4. terraform apply"
     echo ""
     print_status "Your Terraform state will now be stored securely in Azure Storage!"
-    
+
 else
     print_warning "Backend setup cancelled."
 fi

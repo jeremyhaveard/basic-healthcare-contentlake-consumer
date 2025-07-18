@@ -5,6 +5,7 @@ This guide explains how to set up Azure Storage as the backend for Terraform sta
 ## 🎯 Overview
 
 Azure Backend for Terraform provides:
+
 - **Remote State Storage**: Centralized state storage in Azure Storage
 - **State Locking**: Prevents concurrent modifications
 - **Team Collaboration**: Shared state across team members
@@ -16,22 +17,24 @@ Azure Backend for Terraform provides:
 Before setting up the Azure backend, ensure you have:
 
 1. **Azure CLI** installed and configured
+
    ```bash
    # Install Azure CLI (macOS)
    brew install azure-cli
-   
+
    # Login to Azure
    az login
-   
+
    # Set subscription (if needed)
    az account set --subscription "your-subscription-id"
    ```
 
 2. **Terraform** installed (version >= 1.0)
+
    ```bash
    # Install Terraform (macOS)
    brew install terraform
-   
+
    # Verify installation
    terraform version
    ```
@@ -55,6 +58,7 @@ chmod +x scripts/setup-azure-backend.sh
 ```
 
 For Windows PowerShell:
+
 ```powershell
 # Run the PowerShell setup script
 .\scripts\setup-azure-backend.ps1
@@ -63,6 +67,7 @@ For Windows PowerShell:
 ### Option 2: Manual Setup
 
 1. **Create Backend Infrastructure**
+
    ```bash
    cd terraform/backend
    terraform init
@@ -161,17 +166,20 @@ Use the provided management script for common operations:
 ## 🔒 Security Considerations
 
 ### State File Security
+
 - State files contain sensitive information
 - Storage account uses private access only
 - HTTPS encryption in transit
 - Access keys stored in Key Vault
 
 ### Access Control
+
 - Use Azure RBAC for storage account access
 - Implement least privilege principles
 - Consider using service principals for CI/CD
 
 ### Backup and Recovery
+
 - Blob versioning enabled (30-day retention)
 - Container soft delete (30-day retention)
 - Regular state backups recommended
@@ -193,85 +201,86 @@ jobs:
   terraform:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v3
-    
-    - name: Setup Terraform
-      uses: hashicorp/setup-terraform@v2
-      with:
-        terraform_version: 1.0.0
-    
-    - name: Azure Login
-      uses: azure/login@v1
-      with:
-        creds: ${{ secrets.AZURE_CREDENTIALS }}
-    
-    - name: Terraform Init
-      run: terraform init
-      working-directory: terraform/azure
-    
-    - name: Terraform Plan
-      run: terraform plan
-      working-directory: terraform/azure
-    
-    - name: Terraform Apply
-      if: github.ref == 'refs/heads/main'
-      run: terraform apply -auto-approve
-      working-directory: terraform/azure
+      - uses: actions/checkout@v3
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v2
+        with:
+          terraform_version: 1.0.0
+
+      - name: Azure Login
+        uses: azure/login@v1
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      - name: Terraform Init
+        run: terraform init
+        working-directory: terraform/azure
+
+      - name: Terraform Plan
+        run: terraform plan
+        working-directory: terraform/azure
+
+      - name: Terraform Apply
+        if: github.ref == 'refs/heads/main'
+        run: terraform apply -auto-approve
+        working-directory: terraform/azure
 ```
 
 ### Azure DevOps Pipeline
 
 ```yaml
 trigger:
-- main
+  - main
 
 pool:
   vmImage: 'ubuntu-latest'
 
 variables:
-- group: terraform-vars
+  - group: terraform-vars
 
 steps:
-- task: TerraformInstaller@0
-  displayName: 'Install Terraform'
-  inputs:
-    terraformVersion: '1.0.0'
+  - task: TerraformInstaller@0
+    displayName: 'Install Terraform'
+    inputs:
+      terraformVersion: '1.0.0'
 
-- task: AzureCLI@2
-  displayName: 'Terraform Init'
-  inputs:
-    azureSubscription: 'Azure Service Connection'
-    scriptType: 'bash'
-    scriptLocation: 'inlineScript'
-    inlineScript: |
-      cd terraform/azure
-      terraform init
+  - task: AzureCLI@2
+    displayName: 'Terraform Init'
+    inputs:
+      azureSubscription: 'Azure Service Connection'
+      scriptType: 'bash'
+      scriptLocation: 'inlineScript'
+      inlineScript: |
+        cd terraform/azure
+        terraform init
 
-- task: AzureCLI@2
-  displayName: 'Terraform Plan'
-  inputs:
-    azureSubscription: 'Azure Service Connection'
-    scriptType: 'bash'
-    scriptLocation: 'inlineScript'
-    inlineScript: |
-      cd terraform/azure
-      terraform plan
+  - task: AzureCLI@2
+    displayName: 'Terraform Plan'
+    inputs:
+      azureSubscription: 'Azure Service Connection'
+      scriptType: 'bash'
+      scriptLocation: 'inlineScript'
+      inlineScript: |
+        cd terraform/azure
+        terraform plan
 
-- task: AzureCLI@2
-  displayName: 'Terraform Apply'
-  condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
-  inputs:
-    azureSubscription: 'Azure Service Connection'
-    scriptType: 'bash'
-    scriptLocation: 'inlineScript'
-    inlineScript: |
-      cd terraform/azure
-      terraform apply -auto-approve
+  - task: AzureCLI@2
+    displayName: 'Terraform Apply'
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    inputs:
+      azureSubscription: 'Azure Service Connection'
+      scriptType: 'bash'
+      scriptLocation: 'inlineScript'
+      inlineScript: |
+        cd terraform/azure
+        terraform apply -auto-approve
 ```
 
 ## 🧪 Testing and Validation
 
 ### Pre-deployment Validation
+
 ```bash
 # Validate configuration
 terraform validate
@@ -287,6 +296,7 @@ terraform plan
 ```
 
 ### Post-deployment Verification
+
 ```bash
 # Verify outputs
 terraform output
@@ -303,6 +313,7 @@ curl -I $(terraform output -raw static_web_app_url)
 ### Common Issues
 
 1. **Authentication Errors**
+
    ```bash
    # Re-authenticate with Azure
    az login
@@ -310,15 +321,17 @@ curl -I $(terraform output -raw static_web_app_url)
    ```
 
 2. **Backend Initialization Fails**
+
    ```bash
    # Remove backend configuration temporarily
    terraform init
-   
+
    # Reconfigure with backend
    terraform init -reconfigure
    ```
 
 3. **State Lock Issues**
+
    ```bash
    # Force unlock (use with caution)
    terraform force-unlock <lock-id>
@@ -331,6 +344,7 @@ curl -I $(terraform output -raw static_web_app_url)
    ```
 
 ### Debug Commands
+
 ```bash
 # Enable Terraform debug logging
 export TF_LOG=DEBUG
@@ -351,6 +365,7 @@ az account list-locations
 ## 📞 Support
 
 For issues with the backend setup:
+
 1. Check the troubleshooting section above
 2. Review Azure CLI and Terraform logs
 3. Verify Azure permissions and subscription access
