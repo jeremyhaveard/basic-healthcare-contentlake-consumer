@@ -90,9 +90,9 @@ export const healthcareApiConfig = {
   baseUrl: env.NEXT_PUBLIC_HEALTHCARE_API_URL,
   apiKey: env.HEALTHCARE_API_KEY,
   endpoints: {
-    upload: '/api/documents/upload',
-    status: '/api/documents/status',
-    download: '/api/documents/download',
+    upload: '/upload',
+    status: '/status',
+    download: '/download',
   },
 };
 

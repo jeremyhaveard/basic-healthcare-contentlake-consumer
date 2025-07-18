@@ -47,6 +47,12 @@ export const ApiUpload: React.FC = () => {
     useState<DocumentType>('patient-record');
   const [description, setDescription] = useState('');
   const [isUploading, setIsUploading] = useState(false);
+  const [isTestingConnection, setIsTestingConnection] = useState(false);
+  const [connectionStatus, setConnectionStatus] = useState<{
+    isConnected: boolean;
+    message: string;
+    timestamp?: string;
+  } | null>(null);
 
   const clearErrors = () => {
     setUploadErrors([]);
@@ -248,6 +254,8 @@ export const ApiUpload: React.FC = () => {
   };
 
   const testConnection = async () => {
+    setIsTestingConnection(true);
+    setConnectionStatus(null);
     setUploadStatus({
       status: 'uploading',
       message: 'Testing API connection...',
@@ -255,23 +263,41 @@ export const ApiUpload: React.FC = () => {
 
     try {
       const result = await healthcareApi.testConnection();
-      setUploadStatus({
-        status: result.status === 'error' ? 'error' : 'success',
+      const isConnected = result.status !== 'error';
+      
+      setConnectionStatus({
+        isConnected,
         message: result.message,
-        details:
-          result.status === 'success'
-            ? 'API is ready to receive uploads'
-            : 'Check your configuration',
+        timestamp: new Date().toLocaleTimeString(),
+      });
+      
+      setUploadStatus({
+        status: isConnected ? 'success' : 'error',
+        message: result.message,
+        details: isConnected
+          ? 'API is ready to receive uploads'
+          : 'Check your configuration and try again',
         timestamp: new Date(),
       });
     } catch (error) {
+      const errorMessage = error instanceof HealthcareApiError 
+        ? error.message 
+        : `Connection test failed: ${error instanceof Error ? error.message : 'Unknown error'}`;
+      
+      setConnectionStatus({
+        isConnected: false,
+        message: errorMessage,
+        timestamp: new Date().toLocaleTimeString(),
+      });
+      
       setUploadStatus({
         status: 'error',
-        message: `Connection test failed: ${error instanceof Error ? error.message : 'Unknown error'}`,
-        details:
-          'Check if the API Management service is running and properly configured',
+        message: errorMessage,
+        details: 'Check if the API Management service is running and properly configured',
         timestamp: new Date(),
       });
+    } finally {
+      setIsTestingConnection(false);
     }
   };
 
@@ -306,12 +332,44 @@ export const ApiUpload: React.FC = () => {
               variant="outline"
               size="sm"
               onClick={testConnection}
-              disabled={uploadStatus.status === 'uploading'}
+              disabled={isTestingConnection || uploadStatus.status === 'uploading'}
             >
-              {uploadStatus.status === 'uploading'
+              {isTestingConnection
                 ? 'Testing...'
                 : 'Test Connection'}
             </Button>
+            
+            {/* Connection Status */}
+            {connectionStatus && (
+              <div className={`mt-3 p-3 rounded-md border ${
+                connectionStatus.isConnected 
+                  ? 'border-green-200 bg-green-50' 
+                  : 'border-red-200 bg-red-50'
+              }`}>
+                <div className="flex items-center">
+                  {connectionStatus.isConnected ? (
+                    <CheckCircle className="h-4 w-4 text-green-500 mr-2" />
+                  ) : (
+                    <AlertCircle className="h-4 w-4 text-red-500 mr-2" />
+                  )}
+                  <span className={`text-sm font-medium ${
+                    connectionStatus.isConnected ? 'text-green-800' : 'text-red-800'
+                  }`}>
+                    {connectionStatus.isConnected ? 'Connected' : 'Connection Failed'}
+                  </span>
+                  {connectionStatus.timestamp && (
+                    <span className="ml-2 text-xs text-gray-500">
+                      ({connectionStatus.timestamp})
+                    </span>
+                  )}
+                </div>
+                <p className={`mt-1 text-sm ${
+                  connectionStatus.isConnected ? 'text-green-700' : 'text-red-700'
+                }`}>
+                  {connectionStatus.message}
+                </p>
+              </div>
+            )}
           </div>
         </div>
       </div>

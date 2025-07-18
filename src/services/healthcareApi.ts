@@ -114,12 +114,32 @@ export class HealthcareApiService {
       });
 
       if (!response.ok) {
-        const errorText = await response.text();
-        throw new HealthcareApiError(
-          `Upload failed: ${response.status} ${response.statusText}`,
-          response.status,
-          errorText
-        );
+        let errorMessage = `Upload failed: ${response.status} ${response.statusText}`;
+        
+        // Provide specific error messages based on status code
+        switch (response.status) {
+          case 404:
+            errorMessage = 'Upload endpoint not found. The backend API may not be properly deployed or configured.';
+            break;
+          case 401:
+            errorMessage = 'Authentication failed. Please check your API subscription key.';
+            break;
+          case 403:
+            errorMessage = 'Access forbidden. You may not have permission to upload files.';
+            break;
+          case 413:
+            errorMessage = 'File too large. Please ensure your file is under the size limit.';
+            break;
+          case 415:
+            errorMessage = 'Unsupported file type. Please upload a supported file format.';
+            break;
+          case 500:
+            errorMessage = 'Server error. The backend service may be experiencing issues.';
+            break;
+        }
+
+        const errorText = await response.text().catch(() => 'No error details available');
+        throw new HealthcareApiError(errorMessage, response.status, errorText);
       }
 
       return await response.json();
@@ -127,6 +147,15 @@ export class HealthcareApiService {
       if (error instanceof HealthcareApiError) {
         throw error;
       }
+      
+      // Handle network errors
+      if (error instanceof TypeError && error.message.includes('fetch')) {
+        throw new HealthcareApiError(
+          'Network error: Unable to connect to the API. Please check your internet connection and try again.',
+          0
+        );
+      }
+      
       throw new HealthcareApiError(
         `Upload error: ${error instanceof Error ? error.message : 'Unknown error'}`,
         0
@@ -157,21 +186,44 @@ export class HealthcareApiService {
    */
   async testConnection(): Promise<{ status: string; message: string }> {
     try {
-      const response = await this.makeRequest<{
-        status: string;
-        message: string;
-      }>('/health');
-      return response;
-    } catch (error) {
-      if (error instanceof HealthcareApiError) {
+      // Try a simple GET request to test connectivity
+      const url = `${this.baseUrl}`;
+      const response = await fetch(url, {
+        method: 'GET',
+        headers: {
+          'Ocp-Apim-Subscription-Key': this.apiKey || '',
+        },
+      });
+
+      if (response.status === 404) {
         return {
           status: 'error',
-          message: `Connection failed: ${error.message}`,
+          message: 'API Management gateway is reachable, but backend API is not deployed. The Azure API Management service is working, but the backend healthcare API needs to be deployed and configured.',
         };
       }
+
+      if (response.status === 401) {
+        return {
+          status: 'error',
+          message: 'Authentication failed - invalid subscription key. Please check your API Management subscription key configuration.',
+        };
+      }
+
+      if (response.ok) {
+        return {
+          status: 'success',
+          message: 'API is reachable and responding correctly',
+        };
+      }
+
       return {
         status: 'error',
-        message: 'Unknown connection error',
+        message: `API returned ${response.status}: ${response.statusText}`,
+      };
+    } catch (error) {
+      return {
+        status: 'error',
+        message: `Connection failed: ${error instanceof Error ? error.message : 'Unknown error'}. Please check your network connection and API configuration.`,
       };
     }
   }
