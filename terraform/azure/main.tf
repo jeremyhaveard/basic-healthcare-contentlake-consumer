@@ -187,6 +187,40 @@ resource "azurerm_api_management_api_policy" "healthcare_cors" {
                 <header>*</header>
             </expose-headers>
         </cors>
+        <choose>
+            <when condition="@(context.Request.Url.Path.EndsWith("/test"))">
+                <return-response>
+                    <set-status code="200" reason="OK" />
+                    <set-header name="Content-Type" value="application/json" />
+                    <set-body>@{
+                        return JsonConvert.SerializeObject(new {
+                            status = "success",
+                            message = "Healthcare API connection successful",
+                            timestamp = DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ"),
+                            service = "Healthcare Document API",
+                            version = "1.0.0",
+                            environment = "mock"
+                        });
+                    }</set-body>
+                </return-response>
+            </when>
+            <when condition="@(context.Request.Url.Path.EndsWith("/upload") && context.Request.Method == "POST")">
+                <return-response>
+                    <set-status code="200" reason="OK" />
+                    <set-header name="Content-Type" value="application/json" />
+                    <set-body>@{
+                        return JsonConvert.SerializeObject(new {
+                            status = "success",
+                            message = "Document uploaded successfully (mock)",
+                            documentId = Guid.NewGuid().ToString(),
+                            uploadedAt = DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ"),
+                            processingStatus = "completed",
+                            environment = "mock"
+                        });
+                    }</set-body>
+                </return-response>
+            </when>
+        </choose>
         <base />
     </inbound>
     <backend>
