@@ -331,6 +331,8 @@ export const ApiUpload: React.FC = () => {
             <div className="mt-2 text-xs text-gray-500">
               <p>API Endpoint: {healthcareApiConfig.baseUrl}</p>
               <p>Using Subscription Key: {healthcareApiConfig.apiKey ? 'Yes' : 'No'}</p>
+              <p>CORS: Configured via Terraform for production domains</p>
+              <p>Mode: Direct API calls (no proxy)</p>
             </div>
 
             {/* Connection Status */}

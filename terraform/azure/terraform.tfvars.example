@@ -1,0 +1,20 @@
+# Example Terraform Variables
+# Copy this file to terraform.tfvars and update with your values
+
+# Azure Subscription ID (optional - can be set via Azure CLI)
+# subscription_id = "your-subscription-id-here"
+
+# Azure region for resources
+location = "eastus2"
+
+# Backend service URL for the healthcare API
+# Replace with your actual backend service URL
+healthcare_backend_url = "https://your-backend-service.azurewebsites.net"
+
+# Resource tags
+tags = {
+  environment = "production"
+  application = "healthcare-document-center"
+  managed_by  = "terraform"
+  owner       = "your-team-name"
+}

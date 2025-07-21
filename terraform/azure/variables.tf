@@ -19,3 +19,9 @@ variable "tags" {
     managed_by  = "terraform"
   }
 }
+
+variable "healthcare_backend_url" {
+  description = "The backend service URL for the healthcare API"
+  type        = string
+  default     = "https://api.healthcare-backend.com" # Replace with your actual backend service URL
+}
