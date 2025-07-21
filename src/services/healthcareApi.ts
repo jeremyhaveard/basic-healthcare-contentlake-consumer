@@ -208,12 +208,14 @@ export class HealthcareApiService {
           case 401:
             return {
               status: 'error',
-              message: 'Authentication failed - invalid subscription key. Please check your API Management subscription key configuration.',
+              message:
+                'Authentication failed - invalid subscription key. Please check your API Management subscription key configuration.',
             };
           case 403:
             return {
               status: 'error',
-              message: 'Access forbidden. Your subscription key may not have permission to access this API.',
+              message:
+                'Access forbidden. Your subscription key may not have permission to access this API.',
             };
           case 500:
           case 502:
@@ -239,25 +241,28 @@ export class HealthcareApiService {
             message: 'Connection timeout: The API did not respond within the expected time.',
           };
         }
-        
+
         if (error.message.includes('Failed to fetch') || error.message.includes('NetworkError')) {
           return {
             status: 'error',
-            message: 'CORS or Network Error: Unable to connect to the API Management gateway. This is likely due to CORS (Cross-Origin Resource Sharing) restrictions. The Azure API Management service needs to be configured to allow requests from your domain.',
+            message:
+              'CORS or Network Error: Unable to connect to the API Management gateway. This is likely due to CORS (Cross-Origin Resource Sharing) restrictions. The Azure API Management service needs to be configured to allow requests from your domain.',
           };
         }
-        
+
         if (error.message.includes('CORS')) {
           return {
             status: 'error',
-            message: 'CORS error: The API Management service is not configured to allow requests from this domain. Please configure CORS settings in Azure API Management.',
+            message:
+              'CORS error: The API Management service is not configured to allow requests from this domain. Please configure CORS settings in Azure API Management.',
           };
         }
-        
+
         if (error.message.includes('ERR_NETWORK')) {
           return {
             status: 'error',
-            message: 'Network error: Unable to connect to the API. Please check your internet connection and verify the API endpoint URL.',
+            message:
+              'Network error: Unable to connect to the API. Please check your internet connection and verify the API endpoint URL.',
           };
         }
       }
