@@ -25,3 +25,15 @@ variable "healthcare_backend_url" {
   type        = string
   default     = "https://api.healthcare-backend.com" # Replace with your actual backend service URL
 }
+
+variable "use_existing_resource_group" {
+  description = "Whether to use an existing resource group instead of creating a new one"
+  type        = bool
+  default     = false
+}
+
+variable "existing_resource_group_name" {
+  description = "Name of the existing resource group to use (only used if use_existing_resource_group is true)"
+  type        = string
+  default     = ""
+}

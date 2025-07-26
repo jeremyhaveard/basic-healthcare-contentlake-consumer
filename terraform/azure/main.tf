@@ -25,17 +25,38 @@ provider "azurerm" {
   subscription_id = var.subscription_id
 }
 
+# Data source to check if resource group already exists
+data "azurerm_resource_group" "existing_healthcare_rg" {
+  count = var.use_existing_resource_group ? 1 : 0
+  name  = var.existing_resource_group_name != "" ? var.existing_resource_group_name : "healthcare-document-center-rg"
+}
+
+# Create resource group only if not using existing one
 resource "azurerm_resource_group" "healthcare_doc_center" {
+  count    = var.use_existing_resource_group ? 0 : 1
   name     = "healthcare-document-center-rg"
   location = var.location
   tags     = var.tags
+
+  lifecycle {
+    # Prevent accidental deletion of resource group
+    prevent_destroy = true
+    # Ignore changes to tags if managed externally
+    ignore_changes = [tags]
+  }
+}
+
+# Local value to reference the correct resource group
+locals {
+  resource_group_name = var.use_existing_resource_group ? data.azurerm_resource_group.existing_healthcare_rg[0].name : azurerm_resource_group.healthcare_doc_center[0].name
+  resource_group_location = var.use_existing_resource_group ? data.azurerm_resource_group.existing_healthcare_rg[0].location : azurerm_resource_group.healthcare_doc_center[0].location
 }
 
 # Storage Account for application data (separate from Terraform state)
 resource "azurerm_storage_account" "healthcare_docs" {
   name                            = "healthcaredocs${random_string.suffix.result}"
-  resource_group_name             = azurerm_resource_group.healthcare_doc_center.name
-  location                        = azurerm_resource_group.healthcare_doc_center.location
+  resource_group_name             = local.resource_group_name
+  location                        = local.resource_group_location
   account_tier                    = "Standard"
   account_replication_type        = "LRS"
   enable_https_traffic_only       = true
